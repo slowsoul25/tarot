@@ -37,12 +37,23 @@ label{font-size:14px;color:var(--sub);display:block;margin-bottom:6px}
 .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
 .st{font-size:14px;color:var(--sub);margin-top:10px;min-height:22px}
 .note{font-size:13px;color:var(--sub);margin:10px 0 0}
+.ans-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:10px}
+.ans-row b{font-size:22px;color:var(--lav);text-align:center}
+.ans-row input{width:100%}
+.ud button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);padding:8px 12px;min-height:44px;cursor:pointer}
+.ud button:first-child{border-radius:10px 0 0 10px}.ud button:last-child{border-radius:0 10px 10px 0}
+.ud button[aria-pressed=true]{background:var(--lav);border-color:var(--lav);color:#fff;font-weight:700}
+textarea#out{width:100%;min-height:340px;font:inherit;font-size:16px;line-height:1.75;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn2{flex:1 1 140px;font:inherit;font-weight:700;font-size:16px;min-height:48px;border-radius:12px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn2.main{background:var(--lav);border-color:var(--lav);color:#fff}
+.btn2:disabled{opacity:.6;cursor:wait}
 @media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}.stage{position:static;max-width:320px;margin:0 auto}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
-<div class="wrap">
+<div class="wrap"><datalist id="cardlist"><option value="愚者"><option value="魔術師"><option value="女祭司"><option value="皇后"><option value="皇帝"><option value="教皇"><option value="戀人"><option value="戰車"><option value="力量"><option value="隱者"><option value="命運之輪"><option value="正義"><option value="吊人"><option value="死神"><option value="節制"><option value="惡魔"><option value="高塔"><option value="星星"><option value="月亮"><option value="太陽"><option value="審判"><option value="世界"><option value="權杖王牌"><option value="權杖二"><option value="權杖三"><option value="權杖四"><option value="權杖五"><option value="權杖六"><option value="權杖七"><option value="權杖八"><option value="權杖九"><option value="權杖十"><option value="權杖侍者"><option value="權杖騎士"><option value="權杖皇后"><option value="權杖國王"><option value="聖杯王牌"><option value="聖杯二"><option value="聖杯三"><option value="聖杯四"><option value="聖杯五"><option value="聖杯六"><option value="聖杯七"><option value="聖杯八"><option value="聖杯九"><option value="聖杯十"><option value="聖杯侍者"><option value="聖杯騎士"><option value="聖杯皇后"><option value="聖杯國王"><option value="寶劍王牌"><option value="寶劍二"><option value="寶劍三"><option value="寶劍四"><option value="寶劍五"><option value="寶劍六"><option value="寶劍七"><option value="寶劍八"><option value="寶劍九"><option value="寶劍十"><option value="寶劍侍者"><option value="寶劍騎士"><option value="寶劍皇后"><option value="寶劍國王"><option value="錢幣王牌"><option value="錢幣二"><option value="錢幣三"><option value="錢幣四"><option value="錢幣五"><option value="錢幣六"><option value="錢幣七"><option value="錢幣八"><option value="錢幣九"><option value="錢幣十"><option value="錢幣侍者"><option value="錢幣騎士"><option value="錢幣皇后"><option value="錢幣國王"></datalist>
 <h1>每日運勢限動</h1>
-<p class="lead">選今天的牌背和日期，按一下就做好 10 秒的限動影片。</p>
+<p class="lead">選今天的牌背和日期，按一下做好 10 秒的限動影片；翻牌後填上牌，答案也幫你寫好。</p>
 <div class="grid">
   <div class="stage"><canvas id="cv" width="1080" height="1920" aria-label="限動預覽"></canvas></div>
   <div>
@@ -61,6 +72,15 @@ label{font-size:14px;color:var(--sub);display:block;margin-bottom:6px}
       <div class="bar"><i id="bar"></i></div>
       <div class="st" id="st"></div>
       <p class="note">影片沒有聲音，音樂在 IG 上傳時加。牌和字都放在畫面中上方，避開限動下面的回覆框。</p>
+    </div>
+    <div class="panel" id="ansPanel">
+      <h2>翻牌後的答案</h2>
+      <div id="ansRows"></div>
+      <label for="focus" style="margin-top:6px">想多講哪方面（可留空）</label><input type="text" id="focus" placeholder="例如 感情多一點、工作多一點">
+      <div class="btns"><button class="btn2 main" id="write" type="button">寫答案</button></div>
+      <div class="st" id="ast"></div>
+      <textarea id="out" aria-label="答案" placeholder="選好每個選項抽到的牌，按「寫答案」"></textarea>
+      <div class="btns"><button class="btn2" id="copy" type="button">複製</button><button class="btn2" id="again" type="button">重寫一次</button></div>
     </div>
   </div>
 </div>
@@ -122,7 +142,7 @@ function loop(now){if(!rec)draw(still?0:((now-t0)/1000)%DUR);requestAnimationFra
 function ui(){
   $('decks').innerHTML=DECKS.map(d=>`<button class="deck" type="button" data-id="${d.id}" aria-pressed="${d.id===S.deck}"><img src="${d.img}" alt="">${d.name}</button>`).join('');
   $('decks').querySelectorAll('.deck').forEach(b=>b.onclick=()=>{S.deck=b.dataset.id;store.set('deck',S.deck);ui()});
-  $('cnt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===S.n));
+  $('cnt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===S.n));if(window.__ansRows)window.__ansRows();
 }
 $('cnt').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.n=+b.dataset.n;store.set('n',S.n);if(S.n===3&&/A 或 B/.test(S.cta)){S.cta=S.cta.replace('A 或 B','A、B 或 C');$('cta').value=S.cta}if(S.n===2&&/A、B 或 C/.test(S.cta)){S.cta=S.cta.replace('A、B 或 C','A 或 B');$('cta').value=S.cta}ui()});
 $('dt').value=S.date;$('dt').onchange=e=>{if(e.target.value)S.date=e.target.value};
@@ -131,6 +151,57 @@ $('cta2').value=S.cta2;$('cta2').oninput=e=>{S.cta2=e.target.value;store.set('ct
 ui();
 Promise.race([Promise.all([document.fonts.load(F(700,60,HEI),'每日運勢憑第一直覺選一張回覆我會傳答案給你月日星期一二三四五六慢靈魂塔羅占卜靈擺問事能量調頻'),document.fonts.load(F('italic 600',44,EN),'slow soul tarot ABC')]),new Promise(r=>setTimeout(r,4000))]).catch(()=>{});
 requestAnimationFrame(loop);
+
+/* ---------- 每日運勢答案 ---------- */
+const AS={cards:JSON.parse(store.get('acards','[["",0],["",0],["",0]]')),focus:store.get('afocus',''),out:store.get('aout','')};
+function ansRows(){
+  $('ansRows').innerHTML=Array.from({length:S.n},(_,i)=>`<div class="ans-row"><b>${'ABC'[i]}</b><input type="text" list="cardlist" data-i="${i}" value="${(AS.cards[i][0]||'').replace(/"/g,'&quot;')}" placeholder="抽到的牌" aria-label="${'ABC'[i]} 的牌"><div class="ud"><button type="button" data-i="${i}" data-r="0" aria-pressed="${!AS.cards[i][1]}">正</button><button type="button" data-i="${i}" data-r="1" aria-pressed="${!!AS.cards[i][1]}">逆</button></div></div>`).join('');
+  $('ansRows').querySelectorAll('input').forEach(el=>el.oninput=()=>{AS.cards[+el.dataset.i][0]=el.value.trim();store.set('acards',JSON.stringify(AS.cards))});
+  $('ansRows').querySelectorAll('.ud button').forEach(b=>b.onclick=()=>{AS.cards[+b.dataset.i][1]=+b.dataset.r;store.set('acards',JSON.stringify(AS.cards));ansRows()});
+}
+$('focus').value=AS.focus;$('focus').oninput=e=>{AS.focus=e.target.value;store.set('afocus',AS.focus)};
+$('out').value=AS.out;$('out').oninput=e=>{AS.out=e.target.value;store.set('aout',AS.out)};
+const VOICE=`你是台灣塔羅占卜師慢靈魂（IG @slowsoul_tarot），要替她寫限動「每日運勢」的私訊答案，讀起來要像她本人在跟朋友講話。
+【她的口吻】很口語，像語音轉文字，句子可以長一點一路接下去，用 然後、就是、那、所以、只是、因為 把話串起來，多用逗號，一段大概一兩個句號就好；可以自然帶 蠻、真的、其實、有點、喔、啦（不要每句都放）；溫暖、有溫度，像真的在乎對方的朋友，不說教。結果不好的牌口氣一樣溫暖但要穩，不用 啦。
+【用詞】現代台灣人聊天會講的詞。不要 AI 或心靈雞湯的詞：內心深處、心靈、溫柔地、悄悄、靜靜地、慢慢地、一點一點、這份、那份、屬於你的、旅程、擁抱、綻放、療癒、和解、接住、允許自己、值得、能量、宇宙、課題、或許、也許、比較像、不是……而是、關鍵在於、這代表。不要書面詞（給予、尚未、依然、是否、如何）。不要引號、破折號、驚嘆號、刪節號。
+【內容】以牌義為主，寫今天會遇到的具體日常情境，讓人一看就覺得對：例如滑到舊照片、老朋友傳訊息、主管挑毛病、長輩下指導棋、另一半講話冷冷的、錢花太快、工作卡住、想太多睡不好，挑跟這張牌最對得上的兩三個，感情、工作、人際、心情都可以帶到。要寫出要注意的地方。不要寫牌名、不要提塔羅術語、不要寫「選到A的小靈魂」。
+【提醒】🔔提醒 是一段做得到的具體建議，要對準那個選項的狀況，可以是今天要做的事、先不要做的事、怎麼開口。
+【她自己寫的範例，學口吻和格式，不要照抄內容】
+12/2 每日運勢
+A選項
+今天比較容易想起以前的人跟事，可能是滑到舊照片、聽到以前常聽的歌，或是好久沒聯絡的朋友、同學突然傳訊息來，聊一聊心會暖暖的，很懷念 🥹 今天也很適合回家陪家人吃頓飯，或是約很久沒見的朋友出來喝杯東西，整個人會放鬆很多，只是不要一直覺得以前比較好，拿過去跟現在比，越比只會越不想面對眼前的事。
+
+🔔提醒：老朋友、家人就大方約出來，見面聊聊天很好，但前任或已經淡掉的關係，今天先不要因為一時懷念就傳訊息過去，傳了很容易又把自己拉回去 ☕
+
+-------------
+B選項
+今天身邊可能會遇到講話很硬、很愛下指導棋的人，像是主管一直挑毛病、長輩什麼都要照他的意思，或是另一半講話冷冷的，完全沒顧到你的心情 😮‍💨 你自己也要多留意，累了或心情不好的時候，講話很容易變得很衝、很酸，明明是有道理的，講出來卻變成在吵架。
+
+🔔提醒：被念的時候先聽重點就好，不用每句都放在心上，真的不合理的地方挑一件講清楚就夠了，自己要開口前先停兩秒，語氣放軟一點，事情會好談很多，訊息也記得先看一次再送出 📱
+【她平常講話的樣子】然後因為我想要整體是串在一起的，而不是牌面全部都分開講的那樣你應該懂。然後我覺得我一開始的那個小靈魂那個可以留著，就是保留我的語氣。`;
+const samP=(window.claude&&claude.use)?claude.use('sample').catch(()=>null):Promise.resolve(null);
+samP.then(sm=>{if(!sm){$('write').disabled=true;$('again').disabled=true;$('ast').textContent='在 claude.ai 打開這個頁面才能用寫答案的功能'}});
+let busyA=false;
+async function writeAns(redo){
+  if(busyA)return;const sm=await samP;if(!sm)return;
+  const n=S.n,cs=AS.cards.slice(0,n);
+  if(cs.some(c=>!c[0])){$('ast').textContent='先把每個選項抽到的牌填好';return}
+  const {m,d}=wd(S.date);
+  const list=cs.map((c,i)=>`${'ABC'[i]}選項：${c[0]}（${c[1]?'逆位':'正位'}）`).join('\n');
+  const prompt=`${VOICE}
+
+今天是 ${m}/${d}，抽到的牌：
+${list}
+${AS.focus.trim()?'她想多講的方向：'+AS.focus.trim()+'\n':''}${redo&&AS.out.trim()?'\n這是上一版，請換一種講法重寫，例子和句子不要重複：\n'+AS.out+'\n':''}
+請照範例的格式寫 ${n} 個選項：第一行「${m}/${d} 每日運勢」，每個選項是「X選項」一行、一段內容（大約 120～160 字，句子中間或句尾放 1 個 emoji，emoji 前面空一格）、空一行、「🔔提醒：」一段（結尾空一格放 1 個 emoji），選項之間用「-------------」分隔，分隔線前空一行。${n}個選項的情境和提醒都要明顯不一樣。只回答案本身，不要其他說明。`;
+  busyA=true;$('write').disabled=true;$('again').disabled=true;$('ast').textContent='寫答案中，大約 20～40 秒…';
+  try{const r=await sm(prompt,{onText:({text})=>{$('out').value=text}});AS.out=String(r.text||'').trim();$('out').value=AS.out;store.set('aout',AS.out);$('ast').textContent='寫好了，可以直接改字，改好按複製'}
+  catch(e){$('ast').textContent=e&&e.code==='not_granted'?'需要允許寫答案的權限，再按一次':'寫答案失敗，再按一次試試'}
+  finally{busyA=false;$('write').disabled=false;$('again').disabled=false}
+}
+$('write').onclick=()=>writeAns(false);$('again').onclick=()=>writeAns(true);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value);$('ast').textContent='已複製'}catch(e){$('out').select();$('ast').textContent='複製不了，請長按文字框選取後複製'}};
+window.__ansRows=ansRows;ansRows();
 const dlP=(window.claude&&claude.use)?claude.use('downloads').catch(()=>null):Promise.resolve(null);
 $('go').onclick=async()=>{
   if(!window.MediaRecorder||!cv.captureStream){$('st').textContent='這個瀏覽器不能錄影片，請換 Chrome 或 Safari 試試';return}
