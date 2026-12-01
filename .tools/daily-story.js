@@ -31,7 +31,7 @@ body{font-family:'Noto Sans TC',sans-serif;color:#fff;position:relative}
 </style></head><body>${compose?'':'<div class="top"></div><div class="bot"></div>'}
 <div class="head"><div class="en">· slow soul tarot ·</div><div class="t">每日運勢</div><div class="d">${M}月${D}日・星期${wd}</div></div>
 <div class="ab"><span>A</span><span>B</span></div>
-<div class="cta"><div class="c1">憑第一直覺選一張✨</div><div class="c2">留言 A 或 B</div><div class="c3">我會傳答案給你💌</div></div>
+<div class="cta"><div class="c1">憑第一直覺選一張✨</div><div class="c2">回覆 A 或 B</div><div class="c3">我會傳答案給你💌</div></div>
 <div class="h">🌿 慢靈魂 @slowsoul_tarot</div></body></html>`;
 
 const bgHtml=`<!doctype html><html><head><meta charset="utf-8"><style>*{margin:0}html,body{width:1080px;height:1920px}
