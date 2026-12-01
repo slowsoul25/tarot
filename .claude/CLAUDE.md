@@ -77,9 +77,9 @@ https://claude.ai/artifact/XTM5brJrKxe2McUn4BmqKg
 ## 每日運勢限動影片
 
 **主要工具：使用者自己用的頁面「每日運勢限動」** https://claude.ai/artifact/7HnrivV6Q5WXSjzFYenFLj （原始檔 `.tools/daily-story-app.html`）
-- 版面照使用者原本的「慢靈魂限動生成器」（https://claude.ai/artifact/SsVu53mNAa6ReVoScG7Mzo 的限動占卜格式）：淡色漸層＋白色雲朵＋綠色歪斜大標題「🔮每日運勢」、霞鶩文楷字、紫色 A/B、底部 @slowsoul_tarot 膠囊。
+- 版面照 2026-12-01 做的「問客人喜歡哪種方式」投票限動風格（使用者指定，不要沿用舊的限動生成器格式）：淺色漸層背景（每副牌一個淡色調＋一個強調色）、頭像、· slow soul tarot ·、品牌全名、「每日運勢」、日期膠囊、白圓 A/B、底部 @slowsoul_tarot。
 - 使用者選牌背（每副牌固定一個背景）、日期、2 或 3 張，按「產生影片並下載」，用瀏覽器錄 10 秒影片（手機 Safari／新版 Chrome 是 mp4）。
-- 加新的一副牌：使用者單獨拍一張乾淨的牌背 → `python3 -I .tools/cutout_cards.py <照片> <資料夾> 1` 切出來 → 縮成寬 520 的 webp dataURL → 在 `DECKS` 陣列加 `{id,name,img,pal:[3 個淡色漸層色]}`，pal 用療癒系淡色（使用者的風格，不要深色夜空） → 用 Artifact publish 同一個 file_path 或帶 url 更新。
+- 加新的一副牌：使用者單獨拍一張乾淨的牌背 → `python3 -I .tools/cutout_cards.py <照片> <資料夾> 1` 切出來 → 縮成寬 520 的 webp dataURL → 在 `DECKS` 陣列加 `{id,name,img,pal:[3 個很淡的漸層色],glow,acc}`，背景要淺（使用者要淺色，不要深色夜空） → 用 Artifact publish 同一個 file_path 或帶 url 更新。
 - 目前的牌（2026-12-01 使用者給的照片）：moon 月亮小幽靈、star 雲朵星星、cat 黑白貓咪、ice 冰晶藍、compass 星盤綠，名字是 Claude 暫取的，使用者要改就改 `name`。
 - 文字：中間大字預設「回覆 A 或 B」（使用者要「回覆」不要「留言」），牌和字放在畫面中上方，避開限動下面的回覆框。
 
