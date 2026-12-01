@@ -79,6 +79,7 @@ https://claude.ai/artifact/XTM5brJrKxe2McUn4BmqKg
 **主要工具：使用者自己用的頁面「每日運勢限動」** https://claude.ai/artifact/7HnrivV6Q5WXSjzFYenFLj （原始檔 `.tools/daily-story-app.html`）
 - 使用者選牌背（每副牌固定一個背景）、日期、2 或 3 張，按「產生影片並下載」，用瀏覽器錄 10 秒影片（手機 Safari／新版 Chrome 是 mp4）。
 - 加新的一副牌：使用者單獨拍一張乾淨的牌背 → `python3 -I .tools/cutout_cards.py <照片> <資料夾> 1` 切出來 → 縮成寬 520 的 webp dataURL → 在 `DECKS` 陣列加 `{id,name,img,bg:[4 個由亮到暗的背景色],glow:[3 個光暈色],gold}`，背景色配那副牌的色系 → 用 Artifact publish 同一個 file_path 或帶 url 更新。
+- 目前的牌（2026-12-01 使用者給的照片）：moon 月亮小幽靈、star 雲朵星星、cat 黑白貓咪、ice 冰晶藍、compass 星盤綠，名字是 Claude 暫取的，使用者要改就改 `name`。
 - 文字：中間大字預設「回覆 A 或 B」（使用者要「回覆」不要「留言」），牌和字放在畫面中上方，避開限動下面的回覆框。
 
 **備用：我這邊用指令做**（使用者直接傳照片給我時）
