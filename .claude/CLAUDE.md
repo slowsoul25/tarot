@@ -105,3 +105,10 @@ https://claude.ai/artifact/XTM5brJrKxe2McUn4BmqKg
     不寫牌名、不用「選到A的小靈魂」。口吻照解讀規則（口語、逗號接下去、溫暖、不要 AI 詞）。
   - 使用者要我直接給某天的影片時：用 `.tools/daily-story-app.html` 的畫法逐格輸出再用 ffmpeg 合成 mp4（加一個 `window.__drawAt=t=>{rec=true;draw(t)}` 的暫存副本，逐格 `toDataURL`），用 SendUserFile 傳。
 - 做好用 SendUserFile 傳 mp4 給使用者。使用者之後會傳 A、B 的牌，再幫忙寫兩則私訊答案。
+
+## 其他限動（`.tools/stories/`）
+
+用 HTML 做 1080×1920 限動，風格跟「問客人喜歡哪種方式」的投票限動一樣（頭像、· slow soul tarot ·、品牌全名、白色圓角卡片）。
+- 靜態圖：`node shot.js <名稱>`（輸出同名 png）。已有：poll（投票）、ask（問答）。
+- 動態影片：`node rec.js <名稱> [秒數]`，用 Web Animations 逐格截圖再用 ffmpeg 合成 mp4。已有：booking_anim（預約占卜，最快 3 小時，淺蜜桃色，3 外圈像計時器轉滿再跳動）。
+- 都要 `NODE_PATH=$(npm root -g)`；在 `.tools/stories/` 裡執行。
