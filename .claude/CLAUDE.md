@@ -82,6 +82,8 @@ https://claude.ai/artifact/XTM5brJrKxe2McUn4BmqKg
 
 製作器「下載出題篇」旁邊有「🎬 第一頁動畫」按鈕（`animFirst()`）：把出題篇封面（qc）用 `renderCanvas` 畫好，在 1080×1440 畫布上錄 8 秒（輕微縮放、斜光掃過、往上飄的光點、閃爍小星星、開頭白色淡入），用 MediaRecorder 錄成 mp4（瀏覽器不支援才 webm），檔名 `slowsoul_出題_01_題目動畫.mp4`。沒有聲音，音樂在 IG 裡加；IG 輪播第一張放這支影片，後面接圖片。
 
+之後想研究（2026-12-05 使用者說先照原本的）：參考別人的心理測驗輪播（插畫風、人物會走動、淺綠清新底色）。人物會動要用 AI 圖生影片（ChatGPT Sora／Canva AI 影片／CapCut／可靈），Claude 這邊只能後製加字、光點、推近；Canva 畫圖額度會用完，且這邊只拿得到縮圖。沒有能用 ChatGPT 帳號畫圖的連接器，要自動畫就要 OpenAI API 金鑰（另外付費）。
+
 ## 每日運勢限動影片
 
 **主要工具：使用者自己用的頁面「每日運勢限動」** https://claude.ai/artifact/7HnrivV6Q5WXSjzFYenFLj （原始檔 `.tools/daily-story-app.html`）
