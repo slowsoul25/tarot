@@ -319,6 +319,15 @@ render();
   $('eClose').onclick=()=>$('ed').classList.remove('on');
   $('eSave').onclick=async()=>{const N={};for(const k in f)N[f[k]]=$(k).value.trim();N.answers={};['A','B','C'].forEach(L=>N.answers[L]={head:$('e'+L+'h').value.trim(),body:$('e'+L+'b').value.trim(),act:$('e'+L+'a').value.trim(),tune:{name:$('e'+L+'tn').value.trim(),text:$('e'+L+'tt').value.trim()}});N.testimonials=imgs;N.theme=$('eTheme').value;
     const json=JSON.stringify(N).replace(/</g,'\\u003c');
-    const html=PRISTINE.replace(/(<script id="pageData" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b).replace(/(<script id="themeBoot">document.documentElement.style.cssText='--bg1:#FBFAFC;--bg2:#F6F3F9;--bg3:#F8F5F8;--sage:#9080A4;--sage2:#DDD6E8;--btn1:#BDB1CE;--btn2:#CBC1DA;--c1:#E2DBEC;--c2:#CDC3DA'</script>
+    const html=PRISTINE.replace(/(<script id="pageData" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b).replace(/(<script id="themeBoot">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+bootJS(N)+b);
+    $('eMsg').textContent='更新中…';
+    try{await art.publish(html);$('eMsg').textContent='已更新，網頁會自動重新整理'}catch(err){const c=err&&err.code;$('eMsg').textContent=c==='conflict'?'網頁剛被更新過，重新整理後再試一次':(c==='not_writer'||c==='not_granted')?'這個帳號沒有編輯權限':'更新失敗，稍後再試一次'}};
+  const qb=document.createElement('button');qb.className='edbtn';qb.type='button';qb.style.bottom='calc(66px + env(safe-area-inset-bottom,0px))';qb.style.background='var(--sage)';qb.style.color='#fff';qb.textContent='🔄 用產生器內容更新';document.body.appendChild(qb);
+  qb.onclick=async()=>{fill();let txt='';try{txt=await navigator.clipboard.readText()}catch(e){}
+    if(txt&&importGen(txt)){qb.disabled=true;qb.textContent='更新中…';await $('eSave').onclick();qb.textContent=$('eMsg').textContent||'已更新';setTimeout(()=>{qb.disabled=false;qb.textContent='🔄 用產生器內容更新'},4000)}
+    else{$('ed').classList.add('on');const ta=$('ePasteTa');ta.hidden=false;ta.focus();$('eMsg').textContent='讀不到剪貼簿，請先在產生器按「🔗 送到解答網頁」，再把內容貼到上面的框框，最後按「儲存並更新網頁」'}};
+})();
+})();
+</script>
 </body>
 </html>
