@@ -72,6 +72,8 @@ h1{font:900 clamp(30px,4.4vw,46px)/1.4 "Noto Serif TC",serif;margin:16px 0 0;col
 .row::-webkit-scrollbar{display:none}
 .chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:15px;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.chip .n{margin-left:6px;font-size:12.5px;font-weight:700;color:var(--ac);opacity:.85}
+.chip[aria-pressed=true] .n{color:#fff}
 
 /* 中途預約 */
 .mid{column-span:all;break-inside:avoid;margin:6px 0 24px;text-align:center;background:#F3E1CC;border-radius:22px;padding:20px 18px}
@@ -248,7 +250,8 @@ let mode=TOP.length&&!tags.includes(cur)?'top':'svc';
 function pickTag(t){cur=t;chips();draw();const y=$('#list').getBoundingClientRect().top+scrollY-180;if(scrollY>y)scrollTo({top:y});const u=new URL(location);t?u.searchParams.set('tag',t):u.searchParams.delete('tag');history.replaceState(null,'',u)}
 function chips(){fl.textContent='';
   if(TOP.length){const s=el('div','seg');[['svc','依服務項目'],['top','依你的狀況']].forEach(([k,l])=>{const b=el('button',null,l);b.setAttribute('aria-pressed',mode===k);b.onclick=()=>{if(mode===k)return;mode=k;pickTag(null)};s.append(b)});fl.append(s)}
-  const r=el('div','row');[null,...(mode==='top'?TOP:tags)].forEach(t=>{const b=el('button','chip',t||'全部');b.setAttribute('aria-pressed',cur===t);b.onclick=()=>pickTag(t);r.append(b)});fl.append(r)}
+  const r=el('div','row');[null,...(mode==='top'?TOP:tags)].forEach(t=>{const b=el('button','chip',t||'全部');
+    b.append(el('span','n',String(E.filter(e=>!t||tagOf(e)===t||(e.topics||[]).includes(t)).length)));b.setAttribute('aria-pressed',cur===t);b.onclick=()=>pickTag(t);r.append(b)});fl.append(r)}
 if(tags.length<2&&!TOP.length)fl.hidden=true;
 const shown=()=>E.filter(e=>!cur||tagOf(e)===cur||(e.topics||[]).includes(cur));
 
