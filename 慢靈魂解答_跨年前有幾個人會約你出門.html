@@ -98,6 +98,14 @@ h1 .tln{display:block;white-space:nowrap}
 .tdots{display:flex;justify-content:center;gap:7px;margin-top:6px}
 .tdots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;transition:all .3s}
 .tdots button.on{width:20px;border-radius:4px;background:var(--sage)}
+.frail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 18px 14px;margin:0 -18px;overscroll-behavior-x:contain}
+.frail::-webkit-scrollbar{display:none}
+.fq{flex:0 0 76%;max-width:300px;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px;text-align:left;text-decoration:none;color:var(--ink);box-shadow:0 6px 20px rgba(60,50,40,.07);position:relative;overflow:hidden;min-height:180px}
+.fq::before{content:"\201C";position:absolute;right:12px;top:-14px;font:600 90px/1 Georgia,serif;color:var(--t);opacity:.18}
+.fq .ft{align-self:flex-start;background:var(--t);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:1.5px;border-radius:999px;padding:3px 12px}
+.fq b{flex:1;font-weight:700;font-size:16px;line-height:1.8;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.fq small{color:var(--t);font-weight:700;font-size:14px}
+.fbmore{display:block;width:max-content;margin:6px auto 0;padding:11px 26px;border-radius:40px;border:1.5px solid var(--sage);color:var(--sage);background:var(--card);text-decoration:none;font-weight:700;font-size:15px;letter-spacing:1px}
 .tswipe{text-align:center;font-size:12.5px;color:var(--sub);margin:-4px 0 10px}
 .tgrid figure{margin:0;position:relative;display:flex;flex-direction:column;gap:10px}
 .tgrid figure figcaption{margin-bottom:-4px;align-self:flex-start}
@@ -184,7 +192,7 @@ const CI=window.__CI||[];if(CI.length===3)document.getElementById('cards').class
     </a>
     <div class="testi">
       <h4>客人真實回饋</h4>
-      <p class="tswipe" id="tswipe">← 左右滑動看更多 →</p><div class="tgrid" id="tgrid"></div><div class="tdots" id="tdots"></div>
+      <p class="tswipe">← 左右滑，點一下看完整信件 →</p><div class="frail"><a class="fq" style="--t:#9A4A33" href="https://slowsoul25.github.io/tarot/feedback/?tag=%E9%AD%94%E6%B3%95%E8%A0%9F%E7%87%AD" target="_blank" rel="noopener"><span class="ft">魔法蠟燭</span><b>他直接跟我說：從今天起妳就是我女朋友</b><small>看信件 →</small></a><a class="fq" style="--t:#6B5A8E" href="https://slowsoul25.github.io/tarot/feedback/?tag=%E5%A1%94%E7%BE%85%E5%8D%A0%E5%8D%9C" target="_blank" rel="noopener"><span class="ft">塔羅占卜</span><b>上禮拜四我們有見面 他主動約我的</b><small>看信件 →</small></a><a class="fq" style="--t:#56735F" href="https://slowsoul25.github.io/tarot/feedback/?tag=%E9%9D%88%E6%93%BA%E8%AA%BF%E9%A0%BB" target="_blank" rel="noopener"><span class="ft">靈擺調頻</span><b>我們在8/4調頻讓雙方壓力陡降下來，促使感情變得更好，8/7對方有釋出和好的訊號</b><small>看信件 →</small></a><a class="fq" style="--t:#9A4A33" href="https://slowsoul25.github.io/tarot/feedback/?tag=%E9%AD%94%E6%B3%95%E8%A0%9F%E7%87%AD" target="_blank" rel="noopener"><span class="ft">魔法蠟燭</span><b>燒完的這兩天訊息頻率有小小回來了～</b><small>看信件 →</small></a><a class="fq" style="--t:#6B5A8E" href="https://slowsoul25.github.io/tarot/feedback/?tag=%E5%A1%94%E7%BE%85%E5%8D%A0%E5%8D%9C" target="_blank" rel="noopener"><span class="ft">塔羅占卜</span><b>近期中秋節和我生日的時候，他都有主動傳訊息給我，我們也因此重新有了聯絡</b><small>看信件 →</small></a><a class="fq" style="--t:#56735F" href="https://slowsoul25.github.io/tarot/feedback/?tag=%E9%9D%88%E6%93%BA%E8%AA%BF%E9%A0%BB" target="_blank" rel="noopener"><span class="ft">靈擺調頻</span><b>他現在主動跟我說話跟我示好了</b><small>看信件 →</small></a><a class="fq" style="--t:#56735F" href="https://slowsoul25.github.io/tarot/feedback/?tag=%E9%9D%88%E6%93%BA%E5%95%8F%E4%BA%8B" target="_blank" rel="noopener"><span class="ft">靈擺問事</span><b>對方在我昨天生日的時候有傳訊息跟我說生日快樂</b><small>看信件 →</small></a><a class="fq" style="--t:#6B5A8E" href="https://slowsoul25.github.io/tarot/feedback/?tag=%E5%A1%94%E7%BE%85%E5%8D%A0%E5%8D%9C" target="_blank" rel="noopener"><span class="ft">塔羅占卜</span><b>我當下就覺得，老師說的應該就是在講他吧，太準了！</b><small>看信件 →</small></a><a class="fq" style="--t:#56735F" href="https://slowsoul25.github.io/tarot/feedback/?tag=%E9%9D%88%E6%93%BA%E8%AA%BF%E9%A0%BB" target="_blank" rel="noopener"><span class="ft">靈擺調頻</span><b>最近有放下忽冷忽熱的曖昧對象了！</b><small>看信件 →</small></a><a class="fq" style="--t:#9A4A33" href="https://slowsoul25.github.io/tarot/feedback/?tag=%E9%AD%94%E6%B3%95%E8%A0%9F%E7%87%AD" target="_blank" rel="noopener"><span class="ft">魔法蠟燭</span><b>確實人緣魅力提升很多</b><small>看信件 →</small></a></div><a class="fbmore" href="https://slowsoul25.github.io/tarot/feedback/" target="_blank" rel="noopener">看更多客人回饋 →</a>
     </div>
   </section>
   </div>
@@ -245,7 +253,7 @@ function render(){
   applyTheme();
   $('tag').textContent=D.tag||'慢靈魂占卜';(function(){const h=$('title');const L=Array.isArray(D.titleLines)&&D.titleLines.length?D.titleLines:[D.title||''];h.innerHTML=L.map(x=>'<span class="tln">'+esc(x)+'</span>').join('');h.style.fontSize='';let fs=parseFloat(getComputedStyle(h).fontSize);for(let i=0;i<20&&[...h.children].some(x=>x.scrollWidth>h.clientWidth);i++){fs*=.95;h.style.fontSize=fs+'px'}})();$('intro').textContent=D.intro||'';
   $('ctaText').innerHTML=esc(D.cta||'').replace(/\n/g,'<br>');$('lineBtn').href=$('tuneBtn').href=D.line||'https://lin.ee/vcUmi9z';$('qTitle').textContent=D.title||'';
-  const tg=$('tgrid');const imgs=(D.testimonials||[]).map(normT);const groups=[];imgs.forEach(t=>{const g=t.tag&&groups.find(g=>g.tag===t.tag);if(g)g.items.push(t);else groups.push({tag:t.tag,items:[t]})});
+  if(0){const tg=$('tgrid');const imgs=(D.testimonials||[]).map(normT);const groups=[];imgs.forEach(t=>{const g=t.tag&&groups.find(g=>g.tag===t.tag);if(g)g.items.push(t);else groups.push({tag:t.tag,items:[t]})});
   const ORD=['塔羅占卜','靈擺調頻','靈擺問事'];const rk=g=>{const k=ORD.indexOf(g.tag);return k<0?99:k};groups.sort((a,b)=>rk(a)-rk(b));
   tg.innerHTML=groups.length?groups.map(g=>`<figure>${g.tag?`<figcaption>${esc(g.tag)}</figcaption>`:''}${g.items.map((t,i)=>`<img src="${t.src}" alt="${esc(g.tag||'客人')}回饋 ${i+1}" decoding="async">`).join('')}</figure>`).join(''):'<div class="tempty">回饋截圖整理中，歡迎來 LINE 聊聊🌿</div>';
   const dots=$('tdots');dots.innerHTML=groups.length>1?groups.map((_,k)=>`<button type="button" aria-label="第 ${k+1} 張"${k?'':' class="on"'}></button>`).join(''):'';$('tswipe').style.display=groups.length>1?'':'none';
@@ -265,7 +273,7 @@ function render(){
   tg.onscroll=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;const b=near();look();const di=((b-off)%n+n)%n;if(di!==lastDot){lastDot=di;[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===di))}});
     if(!('onscrollend' in window)){clearTimeout(st);st=setTimeout(settle,260)}};
   let lastW=0;new ResizeObserver(()=>{const w=tg.clientWidth;if(w&&w!==lastW){const cur=lastW?near():off;lastW=w;measure();toIdx(cur,false);measure();look()}}).observe(tg);
-  tg.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',()=>{measure();look()},{once:true})});
+  tg.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',()=>{measure();look()},{once:true})});}
   const box=$('cards');box.innerHTML='';
   ['A','B','C'].forEach((L,i)=>{const w=document.createElement('div');w.className='cardwrap';
     w.innerHTML=`<button class="card" type="button" aria-label="選擇 ${L}"><div class="face back">${(window.__CI&&window.__CI.length===3)?'<img src="'+window.__CI[i]+'" alt="">':back(i)}</div><div class="face front"><b>${L}</b><span>YOUR PICK</span></div></button><span class="lbl">${L}</span>`;
