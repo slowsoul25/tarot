@@ -291,8 +291,13 @@ function proofBox(e,c,full){
 }
 /* 截圖放在 proof0～7.json，第一次點開才去抓 */
 const PC={},PV=D.pv||{};
-const pack=n=>PC[n]||(PC[n]=fetch(`proof${n}.json?v=${PV[n]||''}`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete PC[n];throw e}));
-const shot=k=>/^data:/.test(k)?Promise.resolve(k):pack(parseInt(k,16)%8).then(o=>o[k]);
+/* 網址少了結尾的 / 也找得到截圖檔 */
+const BASE=location.pathname.endsWith('/')||/\.html?$/.test(location.pathname)?'':location.pathname.split('/').pop()+'/';
+const get=n=>fetch(`${BASE}proof${n}.json?v=${PV[n]||''}`).then(r=>{if(!r.ok)throw 0;return r.json()});
+const pack=n=>PC[n]||(PC[n]=get(n).catch(()=>new Promise(r=>setTimeout(r,1500)).then(()=>get(n))).catch(e=>{delete PC[n];throw e}));
+const shot=k=>/^data:/.test(k)?Promise.resolve(k):pack(parseInt(k,16)%8).then(o=>{if(!o[k])throw 0;return o[k]});
+/* 網頁先顯示，接著馬上在背景把所有截圖一次載入，點開時就已經好了 */
+addEventListener('load',()=>setTimeout(()=>{for(let n=0;n<8;n++)pack(n).catch(()=>{})},200));
 function moreBtn(e,label){const b=el('button','more',label);b.onclick=()=>openDlg(e);return b}
 
 /* 彈出視窗，可以上一則、下一則 */
