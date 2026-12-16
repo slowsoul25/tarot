@@ -142,7 +142,6 @@ dialog::backdrop{background:rgba(59,46,34,.45);backdrop-filter:blur(3px)}
   <div class="intro">
     <p>這裡放的是客人在 LINE 傳給我的回饋，有人說哪一句被講中，也有人過了幾個禮拜回來說事情真的有變化，名字跟頭貼都拿掉了，客人說的話沒有改，只省略跟回饋無關的句子，每一則都可以點開看 LINE 原始截圖</p>
     <p class="note">每個人的狀況不一樣，這些回饋不代表你也會有一樣的結果</p>
-    <div class="stats" id="stats"></div>
   </div>
 </section>
 
@@ -187,11 +186,6 @@ if(/^[A-Za-z0-9._]+$/.test(hd))document.querySelectorAll('.handle').forEach(a=>{
 /* 每句前面的時間點，攤成獨立一行 */
 E.forEach(e=>{if(e.items)e.items=e.items.flatMap(x=>x.k!=='date'&&x.d&&String(x.d).trim()?[{k:'date',t:x.d},x]:[x])});
 
-/* 統計 */
-const st=$('#stats');
-const add=(n,l)=>{const s=el('span');s.append(el('b',null,n),l);st.append(s)};
-add(E.length,'則回饋');
-if(tags.length>1)tags.forEach(t=>add(E.filter(e=>tagOf(e)===t).length,t));
 
 /* 篩選 */
 let cur=new URLSearchParams(location.search).get('tag');if(!tags.includes(cur))cur=null;
