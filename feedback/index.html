@@ -133,7 +133,8 @@ dialog{border:0;padding:0;border-radius:24px;width:min(560px,94vw);max-height:88
 dialog::backdrop{background:rgba(59,46,34,.45);backdrop-filter:blur(3px)}
 .dl-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--card);border-bottom:1px solid var(--line)}
 .dl-bar span{color:var(--mute);font-size:14px;margin-right:auto}
-.dl-bar button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font-size:14px}
+.dl-bar button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:14px;white-space:nowrap;flex:none}
+.dl-bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .dl-bar button:disabled{opacity:.35;cursor:default}
 .dl-body{padding:18px 20px 22px}
 .dl-body .fb{border:0;box-shadow:none;padding:0;margin:0;background:none}
@@ -219,7 +220,7 @@ E.forEach(e=>{if(e.items)e.items=e.items.flatMap(x=>x.k!=='date'&&x.d&&String(x.
 const TOP=['斷聯復合','感情現況','工作生活','情緒壓力'].filter(t=>E.some(e=>(e.topics||[]).includes(t)));
 let cur=new URLSearchParams(location.search).get('tag');if(!tags.includes(cur)&&!TOP.includes(cur))cur=null;
 const fl=$('#filters');
-function chip(t,cls){const b=el('button','chip'+(cls?' '+cls:''),t||'全部');b.setAttribute('aria-pressed',cur===t);b.onclick=()=>{cur=t;chips();draw();const u=new URL(location);t?u.searchParams.set('tag',t):u.searchParams.delete('tag');history.replaceState(null,'',u)};fl.append(b)}
+function chip(t,cls){const b=el('button','chip'+(cls?' '+cls:''),t||'全部');b.setAttribute('aria-pressed',cur===t);b.onclick=()=>{cur=t;chips();draw();const y=$('#list').getBoundingClientRect().top+scrollY-130;if(scrollY>y)scrollTo({top:y});const u=new URL(location);t?u.searchParams.set('tag',t):u.searchParams.delete('tag');history.replaceState(null,'',u)};fl.append(b)}
 function chips(){fl.textContent='';[null,...tags].forEach(t=>chip(t));if(TOP.length){fl.append(el('span','sep'));TOP.forEach(t=>chip(t,'tp'))}}
 if(tags.length<2&&!TOP.length)fl.hidden=true;
 const shown=()=>E.filter(e=>!cur||tagOf(e)===cur||(e.topics||[]).includes(cur));
@@ -286,7 +287,7 @@ function moreBtn(e,label){const b=el('button','more',label);b.onclick=()=>openDl
 const dlg=$('#dlg');let open=null;
 function openDlg(e){open=e;const L=shown(),i=L.indexOf(e);
   $('#dl-b').textContent='';$('#dl-b').append(card(e,true));$('#dl-b').scrollTop=0;dlg.scrollTop=0;
-  $('#dl-n').textContent=`第 ${i+1} 則，共 ${L.length} 則`;$('#dl-p').disabled=i<=0;$('#dl-x').disabled=i>=L.length-1;
+  $('#dl-n').textContent=`${i+1} / ${L.length}`;$('#dl-p').disabled=i<=0;$('#dl-x').disabled=i>=L.length-1;
   if(!dlg.open)dlg.showModal()}
 $('#dl-p').onclick=()=>{const L=shown(),i=L.indexOf(open);if(i>0)openDlg(L[i-1])};
 $('#dl-x').onclick=()=>{const L=shown(),i=L.indexOf(open);if(i<L.length-1)openDlg(L[i+1])};
