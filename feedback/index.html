@@ -78,11 +78,23 @@ h1{font:900 clamp(30px,4.4vw,46px)/1.4 "Noto Serif TC",serif;margin:16px 0 0;col
 .mid p{margin:0 0 12px;font:600 17px/1.7 "Noto Serif TC",serif;color:var(--deep)}
 .mid a{display:inline-block;background:#06C755;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 24px}
 
-/* 一句話回饋 */
+/* 按狀況分排，每排左右滑 */
+.shelves{padding-top:14px;padding-bottom:10px}
+.shelf{margin-bottom:30px}
+.shelf .sec-h p b{color:var(--ac)}
+.shelf .sec-h{scroll-margin-top:150px}
+.shelf .rail{align-items:flex-start}
+.shelf .rail .fb{flex:0 0 min(330px,78vw);scroll-snap-align:start;margin:0}
+.allc{align-self:stretch;max-height:420px}
+.allc{flex:0 0 min(170px,46vw);scroll-snap-align:start;border:1.5px dashed var(--ac2);border-radius:22px;background:var(--card);color:var(--ac);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;font:900 17px/1.6 "Noto Serif TC",serif;text-align:center}
+.allc span{font-size:26px}
+.shelves .mid{margin:0 0 30px}
+
+/* 一句話回饋：兩排，左右滑 */
 .walls{padding-bottom:30px}
-.wall{columns:4 180px;column-gap:12px}
-@media(max-width:640px){.wall{columns:2}}
-.w{display:block;width:100%;break-inside:avoid;margin:0 0 12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;--tag:var(--ac)}
+.wall{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:min(240px,66vw);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;scrollbar-width:thin;scrollbar-color:var(--ac2) transparent}
+.wall .w{scroll-snap-align:start}
+.w{display:block;width:100%;margin:0;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;--tag:var(--ac)}
 .w header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .w .no{font-size:18px}
 .w .tag{font-size:11px;padding:2px 9px;letter-spacing:1px}
@@ -181,7 +193,7 @@ dialog::backdrop{background:rgba(59,46,34,.45);backdrop-filter:blur(3px)}
 <main class="grid wrap" id="list"></main>
 
 <section class="walls wrap" id="walls" aria-labelledby="wall-h">
-  <div class="sec-h"><h2 id="wall-h">一句話回饋</h2><p>點一下看完整對話</p></div>
+  <div class="sec-h"><h2 id="wall-h">一句話回饋</h2><p>左右滑，點一下看完整對話</p></div>
   <div class="wall" id="wall"></div>
 </section>
 
@@ -224,7 +236,7 @@ const TOP=['斷聯復合','感情現況','工作生活','情緒壓力'].filter(t
 let cur=new URLSearchParams(location.search).get('tag');if(!tags.includes(cur)&&!TOP.includes(cur))cur=null;
 const fl=$('#filters');
 /* 先選「服務項目」或「你的狀況」，再選下面的分類 */
-let mode=TOP.includes(cur)?'top':'svc';
+let mode=TOP.length&&!tags.includes(cur)?'top':'svc';
 function pickTag(t){cur=t;chips();draw();const y=$('#list').getBoundingClientRect().top+scrollY-180;if(scrollY>y)scrollTo({top:y});const u=new URL(location);t?u.searchParams.set('tag',t):u.searchParams.delete('tag');history.replaceState(null,'',u)}
 function chips(){fl.textContent='';
   if(TOP.length){const s=el('div','seg');[['svc','依服務項目'],['top','依你的狀況']].forEach(([k,l])=>{const b=el('button',null,l);b.setAttribute('aria-pressed',mode===k);b.onclick=()=>{if(mode===k)return;mode=k;pickTag(null)};s.append(b)});fl.append(s)}
@@ -340,12 +352,40 @@ function wline(e){
 }
 const MID=['也卡在差不多的地方嗎，可以加 LINE 跟我說說你的狀況','想知道自己的狀況，可以直接私訊我，我們一起看看','看到這裡，有哪一則跟你很像嗎，歡迎來聊聊'];
 const LINE_URL=document.querySelector('.book').href;
+const midBox=i=>{const m=el('div','mid');m.append(el('p',null,MID[i%MID.length]));const a=el('a',null,'加 LINE 預約');a.href=LINE_URL;a.target='_blank';a.rel='noopener';m.append(a);return m};
+/* 「全部」的時候：每個狀況一排，每排放最有代表性的幾則，最後一張可以看這類全部 */
+const SHELF_N=6;
+function shelves(L){
+  const G=mode==='top'?TOP:tags;
+  const home=e=>mode==='top'?TOP.find(t=>(e.topics||[]).includes(t)):tagOf(e);
+  let k=0;
+  G.forEach(g=>{
+    const all=E.filter(e=>!e.short&&(tagOf(e)===g||(e.topics||[]).includes(g)));
+    const mine=E.filter(e=>!e.short&&home(e)===g).slice(0,SHELF_N);
+    if(!mine.length)return;
+    const s=el('section','shelf');const h=el('div','sec-h');
+    const p=el('p');p.append(el('b',null,`${all.length} 則`),document.createTextNode('，左右滑看更多'));
+    const arr=el('div','arr'),pv=el('button',null,'‹'),nx=el('button',null,'›');pv.setAttribute('aria-label','往左');nx.setAttribute('aria-label','往右');arr.append(pv,nx);
+    h.append(el('h2',null,g),p,arr);
+    const r=el('div','rail');mine.forEach(e=>r.append(card(e,false)));
+    if(all.length>mine.length){const b=el('button','allc');b.append(el('b',null,`看「${g}」全部 ${all.length} 則`),el('span',null,'→'));b.onclick=()=>pickTag(g);r.append(b)}
+    const st=()=>Math.max(r.clientWidth*0.8,280),ar=()=>{pv.disabled=r.scrollLeft<=4;nx.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4};
+    pv.onclick=()=>r.scrollBy({left:-st(),behavior:'smooth'});nx.onclick=()=>r.scrollBy({left:st(),behavior:'smooth'});
+    r.addEventListener('scroll',ar,{passive:true});requestAnimationFrame(ar);
+    s.append(h,r);L.append(s);
+    if(++k===2)L.append(midBox(0));
+  });
+}
 function draw(){
   const L=$('#list');L.textContent='';
   const S=shown(),main=S.filter(e=>!e.short),sh=S.filter(e=>e.short);
+  L.className=cur?'grid wrap':'shelves wrap';
+  if(!cur)shelves(L);
+  else{
   if(!S.length)L.append(el('p','empty','這個分類還沒有回饋'));
   main.forEach((e,i)=>{L.append(card(e,false));
-    if((i+1)%12===0&&i<main.length-3){const m=el('div','mid');m.append(el('p',null,MID[((i+1)/12-1)%MID.length]));const a=el('a',null,'加 LINE 預約');a.href=LINE_URL;a.target='_blank';a.rel='noopener';m.append(a);L.append(m)}});
+    if((i+1)%12===0&&i<main.length-3)L.append(midBox((i+1)/12-1))});
+  }
   const W=$('#wall');W.textContent='';$('#walls').hidden=!sh.length;
   sh.forEach(e=>{const b=el('button','w '+themeOf(e));const h=el('header');
     h.append(el('span','no',String(E.indexOf(e)+1).padStart(2,'0')),el('span','tag',tagOf(e)));
