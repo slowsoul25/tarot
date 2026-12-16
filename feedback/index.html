@@ -177,7 +177,10 @@ const el=(t,c,txt)=>{const n=document.createElement(t);if(c)n.className=c;if(txt
 const clean=s=>String(s||'').replace(/\s*\/\/\s*/g,'').trim();
 const tagOf=e=>e.tag||'客戶回饋';
 const themeOf=e=>['tarot','tune','candle'].includes(e.theme)?e.theme:'tarot';
-const tags=[...new Set(E.map(tagOf))];
+/* 分類按鈕的順序，沒列到的排在後面 */
+const ORDER=['塔羅占卜','靈擺調頻','魔法蠟燭','靈擺問事'];
+const rank=t=>{const i=ORDER.indexOf(t);return i<0?99:i};
+const tags=[...new Set(E.map(tagOf))].sort((a,b)=>rank(a)-rank(b));
 /* IG 帳號：用產生器裡填的 */
 const hd=String(D.handle||'').trim().replace(/^@?/,'');
 if(/^[A-Za-z0-9._]+$/.test(hd))document.querySelectorAll('.handle').forEach(a=>{a.textContent='@'+hd;if(a.href)a.href='https://www.instagram.com/'+hd+'/'});
