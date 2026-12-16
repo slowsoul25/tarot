@@ -363,6 +363,7 @@ const LINE_URL=document.querySelector('.book').href;
 const midBox=i=>{const m=el('div','mid');m.append(el('p',null,MID[i%MID.length]));const a=el('a',null,'加 LINE 預約');a.href=LINE_URL;a.target='_blank';a.rel='noopener';m.append(a);return m};
 /* 「全部」的時候：每個狀況一排，每排放最有代表性的幾則，最後一張可以看這類全部 */
 const SHELF_N=10;
+$('.kick').textContent=`真實回饋總整理・共 ${E.length} 則`;
 const DESC={'斷聯復合':'斷聯了、吵架冷掉，想知道他還會不會回頭','感情現況':'曖昧中或交往中，想知道他在想什麼、兩個人會怎麼走','工作生活':'工作、面試、買房、找東西這些生活上的事','情緒壓力':'焦慮、睡不好、壓力大，心一直靜不下來',
   '塔羅占卜':'想把一件事看清楚，原因、對方想法和接下來的發展','靈擺調頻':'調整卡住的狀態，像是焦慮、睡眠、人際','魔法蠟燭':'代燒蠟燭之後，客人回來說的變化','靈擺問事':'想快速確認答案，是或不是、在哪裡、什麼時候'};
 function shelves(L){
@@ -372,6 +373,8 @@ function shelves(L){
   G.forEach(g=>{
     const all=E.filter(e=>!e.short&&(tagOf(e)===g||(e.topics||[]).includes(g)));
     const mine=E.filter(e=>!e.short&&home(e)===g).slice(0,SHELF_N);
+    /* 不夠 10 則的，用也屬於這類、但排在別排的回饋補滿 */
+    for(const e of all){if(mine.length>=SHELF_N)break;if(!mine.includes(e))mine.push(e)}
     if(!mine.length)return;
     const s=el('section','shelf');const h=el('div','sec-h');
     const arr=el('div','arr'),pv=el('button',null,'‹'),nx=el('button',null,'›');pv.setAttribute('aria-label','往左');nx.setAttribute('aria-label','往右');arr.append(pv,nx);
