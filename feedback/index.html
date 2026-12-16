@@ -375,17 +375,19 @@ function shelves(L){
   let k=0;
   G.forEach(g=>{
     const all=E.filter(e=>!e.short&&(tagOf(e)===g||(e.topics||[]).includes(g)));
+    /* 則數跟上面的分類按鈕一樣，連一句話回饋一起算 */
+    const tot=E.filter(e=>tagOf(e)===g||(e.topics||[]).includes(g)).length;
     const mine=E.filter(e=>!e.short&&home(e)===g).slice(0,SHELF_N);
     /* 不夠 10 則的，用也屬於這類、但排在別排的回饋補滿 */
     for(const e of all){if(mine.length>=SHELF_N)break;if(!mine.includes(e))mine.push(e)}
     if(!mine.length)return;
     const s=el('section','shelf');const h=el('div','sec-h');
     const arr=el('div','arr'),pv=el('button',null,'‹'),nx=el('button',null,'›');pv.setAttribute('aria-label','往左');nx.setAttribute('aria-label','往右');arr.append(pv,nx);
-    h.append(el('span','sh-no',String(k+1).padStart(2,'0')),el('h2',null,g),el('span','cnt',`${all.length} 則`),arr);
+    h.append(el('span','sh-no',String(k+1).padStart(2,'0')),el('h2',null,g),el('span','cnt',`${tot} 則`),arr);
     if(DESC[g])h.append(el('p','desc',DESC[g]+'，左右滑看更多'));
     /* 每張都要有「看完整」，被淡出的內容才點得到 */
     const r=el('div','rail');mine.forEach(e=>{const c=card(e,false);if(!c.querySelector('.more'))c.append(moreBtn(e,'看完整內容'));r.append(c)});
-    if(all.length>mine.length){const b=el('button','allc');b.append(el('b',null,`看「${g}」全部 ${all.length} 則`),el('span',null,'→'));b.onclick=()=>pickTag(g);r.append(b)}
+    if(tot>mine.length){const b=el('button','allc');b.append(el('b',null,`看「${g}」全部 ${tot} 則`),el('span',null,'→'));b.onclick=()=>pickTag(g);r.append(b)}
     const st=()=>Math.max(r.clientWidth*0.8,280),ar=()=>{pv.disabled=r.scrollLeft<=4;nx.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4};
     pv.onclick=()=>r.scrollBy({left:-st(),behavior:'smooth'});nx.onclick=()=>r.scrollBy({left:st(),behavior:'smooth'});
     r.addEventListener('scroll',ar,{passive:true});requestAnimationFrame(ar);
