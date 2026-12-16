@@ -80,12 +80,20 @@ h1{font:900 clamp(30px,4.4vw,46px)/1.4 "Noto Serif TC",serif;margin:16px 0 0;col
 
 /* 按狀況分排，每排左右滑 */
 .shelves{padding-top:14px;padding-bottom:10px}
-.shelf{margin-bottom:30px}
-.shelf .sec-h p b{color:var(--ac)}
+.shelf{margin-bottom:26px;background:#F3DCC4;border:1px solid var(--line);border-radius:28px;padding:20px 16px 6px;position:relative}
+.shelf .sec-h{flex-wrap:wrap;gap:4px 10px;margin-bottom:12px}
+.shelf .sh-no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font:600 18px/1 "Cormorant Garamond",serif}
+.shelf .sec-h h2{font-size:24px}
+.shelf .cnt{background:var(--ac);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.shelf .desc{flex-basis:100%;margin:2px 0 0;color:#6a5f58;font-size:14.5px}
+.shelf .rail{padding-left:0;padding-right:0}
 .shelf .sec-h{scroll-margin-top:150px}
-.shelf .rail{align-items:flex-start}
-.shelf .rail .fb{flex:0 0 min(330px,78vw);scroll-snap-align:start;margin:0}
-.allc{align-self:stretch;max-height:420px}
+/* 同一排卡片一樣高，內容太長的往下淡出，按鈕固定在底部 */
+.shelf .rail{align-items:stretch}
+.shelf .rail .fb{flex:0 0 min(330px,72vw);scroll-snap-align:start;margin:0;height:var(--fh,480px);display:flex;flex-direction:column;overflow:hidden}
+.shelf .rail .fb>*{flex:none}
+.shelf .rail .fb>.chat,.shelf .rail .fb>.shot,.shelf .rail .fb>.quote{flex:1 1 auto;min-height:60px;overflow:hidden;align-content:start;max-height:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 46px),transparent);mask-image:linear-gradient(#000 calc(100% - 46px),transparent)}
+.shelf .rail .fb>.shot.clip::after{display:none}
 .allc{flex:0 0 min(170px,46vw);scroll-snap-align:start;border:1.5px dashed var(--ac2);border-radius:22px;background:var(--card);color:var(--ac);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;font:900 17px/1.6 "Noto Serif TC",serif;text-align:center}
 .allc span{font-size:26px}
 .shelves .mid{margin:0 0 30px}
@@ -354,7 +362,9 @@ const MID=['也卡在差不多的地方嗎，可以加 LINE 跟我說說你的�
 const LINE_URL=document.querySelector('.book').href;
 const midBox=i=>{const m=el('div','mid');m.append(el('p',null,MID[i%MID.length]));const a=el('a',null,'加 LINE 預約');a.href=LINE_URL;a.target='_blank';a.rel='noopener';m.append(a);return m};
 /* 「全部」的時候：每個狀況一排，每排放最有代表性的幾則，最後一張可以看這類全部 */
-const SHELF_N=6;
+const SHELF_N=10;
+const DESC={'斷聯復合':'斷聯了、吵架冷掉，想知道他還會不會回頭','感情現況':'曖昧中或交往中，想知道他在想什麼、兩個人會怎麼走','工作生活':'工作、面試、買房、找東西這些生活上的事','情緒壓力':'焦慮、睡不好、壓力大，心一直靜不下來',
+  '塔羅占卜':'想把一件事看清楚，原因、對方想法和接下來的發展','靈擺調頻':'調整卡住的狀態，像是焦慮、睡眠、人際','魔法蠟燭':'代燒蠟燭之後，客人回來說的變化','靈擺問事':'想快速確認答案，是或不是、在哪裡、什麼時候'};
 function shelves(L){
   const G=mode==='top'?TOP:tags;
   const home=e=>mode==='top'?TOP.find(t=>(e.topics||[]).includes(t)):tagOf(e);
@@ -364,10 +374,11 @@ function shelves(L){
     const mine=E.filter(e=>!e.short&&home(e)===g).slice(0,SHELF_N);
     if(!mine.length)return;
     const s=el('section','shelf');const h=el('div','sec-h');
-    const p=el('p');p.append(el('b',null,`${all.length} 則`),document.createTextNode('，左右滑看更多'));
     const arr=el('div','arr'),pv=el('button',null,'‹'),nx=el('button',null,'›');pv.setAttribute('aria-label','往左');nx.setAttribute('aria-label','往右');arr.append(pv,nx);
-    h.append(el('h2',null,g),p,arr);
-    const r=el('div','rail');mine.forEach(e=>r.append(card(e,false)));
+    h.append(el('span','sh-no',String(k+1).padStart(2,'0')),el('h2',null,g),el('span','cnt',`${all.length} 則`),arr);
+    if(DESC[g])h.append(el('p','desc',DESC[g]+'，左右滑看更多'));
+    /* 每張都要有「看完整」，被淡出的內容才點得到 */
+    const r=el('div','rail');mine.forEach(e=>{const c=card(e,false);if(!c.querySelector('.more'))c.append(moreBtn(e,'看完整內容'));r.append(c)});
     if(all.length>mine.length){const b=el('button','allc');b.append(el('b',null,`看「${g}」全部 ${all.length} 則`),el('span',null,'→'));b.onclick=()=>pickTag(g);r.append(b)}
     const st=()=>Math.max(r.clientWidth*0.8,280),ar=()=>{pv.disabled=r.scrollLeft<=4;nx.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4};
     pv.onclick=()=>r.scrollBy({left:-st(),behavior:'smooth'});nx.onclick=()=>r.scrollBy({left:st(),behavior:'smooth'});
