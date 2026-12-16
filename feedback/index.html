@@ -64,13 +64,14 @@ h1{font:900 clamp(28px,4.4vw,44px)/1.35 "Noto Serif TC",serif;margin:16px 0 0;co
 .q:hover{border-color:var(--ac2)}
 
 /* 篩選 */
-.filters{position:sticky;top:61px;z-index:9;background:var(--bg);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-top:12px;padding-bottom:12px;margin-top:22px}
-.filters::-webkit-scrollbar{display:none}
+.filters{position:sticky;top:61px;z-index:9;background:var(--bg);padding-top:10px;padding-bottom:10px;margin-top:22px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:8px}
+.seg button{border:0;background:none;border-radius:999px;padding:5px 16px;font-size:14px;font-weight:700;color:var(--mute);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
 .chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:15px;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
-.chip.tp{border-style:dashed}
-.chip.tp[aria-pressed=true]{border-style:solid}
-.sep{flex:none;width:1px;background:var(--ac2);margin:6px 4px}
 
 /* 中途預約 */
 .mid{column-span:all;break-inside:avoid;margin:6px 0 24px;text-align:center;background:#F3E1CC;border-radius:22px;padding:20px 18px}
@@ -220,8 +221,12 @@ E.forEach(e=>{if(e.items)e.items=e.items.flatMap(x=>x.k!=='date'&&x.d&&String(x.
 const TOP=['斷聯復合','感情現況','工作生活','情緒壓力'].filter(t=>E.some(e=>(e.topics||[]).includes(t)));
 let cur=new URLSearchParams(location.search).get('tag');if(!tags.includes(cur)&&!TOP.includes(cur))cur=null;
 const fl=$('#filters');
-function chip(t,cls){const b=el('button','chip'+(cls?' '+cls:''),t||'全部');b.setAttribute('aria-pressed',cur===t);b.onclick=()=>{cur=t;chips();draw();const y=$('#list').getBoundingClientRect().top+scrollY-130;if(scrollY>y)scrollTo({top:y});const u=new URL(location);t?u.searchParams.set('tag',t):u.searchParams.delete('tag');history.replaceState(null,'',u)};fl.append(b)}
-function chips(){fl.textContent='';[null,...tags].forEach(t=>chip(t));if(TOP.length){fl.append(el('span','sep'));TOP.forEach(t=>chip(t,'tp'))}}
+/* 先選「服務項目」或「你的狀況」，再選下面的分類 */
+let mode=TOP.includes(cur)?'top':'svc';
+function pickTag(t){cur=t;chips();draw();const y=$('#list').getBoundingClientRect().top+scrollY-180;if(scrollY>y)scrollTo({top:y});const u=new URL(location);t?u.searchParams.set('tag',t):u.searchParams.delete('tag');history.replaceState(null,'',u)}
+function chips(){fl.textContent='';
+  if(TOP.length){const s=el('div','seg');[['svc','依服務項目'],['top','依你的狀況']].forEach(([k,l])=>{const b=el('button',null,l);b.setAttribute('aria-pressed',mode===k);b.onclick=()=>{if(mode===k)return;mode=k;pickTag(null)};s.append(b)});fl.append(s)}
+  const r=el('div','row');[null,...(mode==='top'?TOP:tags)].forEach(t=>{const b=el('button','chip',t||'全部');b.setAttribute('aria-pressed',cur===t);b.onclick=()=>pickTag(t);r.append(b)});fl.append(r)}
 if(tags.length<2&&!TOP.length)fl.hidden=true;
 const shown=()=>E.filter(e=>!cur||tagOf(e)===cur||(e.topics||[]).includes(cur));
 
