@@ -11,10 +11,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F9EADB;--card:#FFFBF6;--ink:#3B2E22;--mute:#8A7663;--line:#EBD6C0;--ac:#A9812F;--ac2:#D6B47A;--deep:#7D5A1D;--w:1160px}
+:root{--bg:#FEF7E8;--card:#FFFEFB;--ink:#2B3A30;--mute:#6B7265;--line:#EDE0C6;--ac:#4F6A57;--ac2:#CDB37C;--deep:#2F4438;--w:1160px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;background:#FEF7E8}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#FEF7E8}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px}
@@ -23,7 +24,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pic{background:url(avatar.jpg) center/cover no-repeat}
 
 /* 頂部 */
-.top{position:sticky;top:0;z-index:10;background:rgba(249,234,219,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:10;background:rgba(254,247,232,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
 .logo{display:flex;align-items:center;gap:10px;font:900 20px/1 "Noto Serif TC",serif;color:var(--deep);text-decoration:none;letter-spacing:2px}
 .logo .pic{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--ac2)}
@@ -34,14 +35,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:22px 48px;padding-top:40px;padding-bottom:8px;align-items:end}
 @media(min-width:880px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
 .me{display:flex;align-items:center;gap:16px;margin-bottom:20px}
-.me .pic{flex:none;width:92px;height:92px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ac2),0 8px 24px rgba(125,90,29,.18)}
+.me .pic{flex:none;width:92px;height:92px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ac2),0 8px 24px rgba(47,68,56,.18)}
 .me b{display:block;font:900 22px/1.3 "Noto Serif TC",serif;color:var(--deep)}
 .me span{font:italic 600 18px "Cormorant Garamond",serif;color:var(--ac)}
 .kick{display:inline-block;font-size:13px;font-weight:700;letter-spacing:3px;color:var(--ac);border:1.5px solid var(--ac);border-radius:999px;padding:3px 14px}
 h1{font:900 clamp(30px,4.4vw,46px)/1.4 "Noto Serif TC",serif;margin:16px 0 0;color:var(--ink)}
-.intro p{margin:0 0 10px;color:#4b4650}
+.intro p{margin:0 0 10px;color:#445046}
 .intro .note{font-size:13px;color:var(--mute)}
-.med{margin:12px 0 0;padding:8px 12px;border-radius:10px;background:#f6f1ea;color:#7a6a5a;font-size:12.5px;line-height:1.6}
+.med{margin:12px 0 0;padding:8px 12px;border-radius:10px;background:#FAF0DB;color:#5C685D;font-size:12.5px;line-height:1.6}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .stats span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;color:var(--mute)}
 .stats b{font:600 22px "Cormorant Garamond",serif;color:var(--ac);margin-right:4px}
@@ -56,7 +57,7 @@ h1{font:900 clamp(30px,4.4vw,46px)/1.4 "Noto Serif TC",serif;margin:16px 0 0;col
 .arr button:disabled{opacity:.35;cursor:default}
 @media(max-width:640px){.arr{display:none}}
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--ac2) transparent}
-.q{flex:0 0 min(300px,78vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 20px 16px;display:flex;flex-direction:column;gap:12px;text-align:left;box-shadow:0 6px 20px rgba(125,90,29,.06);position:relative;overflow:hidden;--tag:var(--ac)}
+.q{flex:0 0 min(300px,78vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 20px 16px;display:flex;flex-direction:column;gap:12px;text-align:left;box-shadow:0 6px 20px rgba(47,68,56,.06);position:relative;overflow:hidden;--tag:var(--ac)}
 .q::before{content:"“";position:absolute;right:14px;top:-12px;font:600 96px/1 "Cormorant Garamond",serif;color:var(--ac2);opacity:.35}
 .q .tag{align-self:flex-start}
 .q blockquote{margin:0;font:600 17px/1.8 "Noto Serif TC",serif;color:var(--ink);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;flex:1}
@@ -64,7 +65,7 @@ h1{font:900 clamp(30px,4.4vw,46px)/1.4 "Noto Serif TC",serif;margin:16px 0 0;col
 .q:hover{border-color:var(--ac2)}
 
 /* 篩選 */
-.filters{position:sticky;top:61px;z-index:9;background:var(--bg);padding-top:10px;padding-bottom:10px;margin-top:22px}
+.filters{position:sticky;top:61px;z-index:9;background:#FEF7E8;padding-top:10px;padding-bottom:10px;margin-top:22px}
 .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:8px}
 .seg button{border:0;background:none;border-radius:999px;padding:5px 16px;font-size:14px;font-weight:700;color:var(--mute);white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--deep);color:#fff}
@@ -76,18 +77,18 @@ h1{font:900 clamp(30px,4.4vw,46px)/1.4 "Noto Serif TC",serif;margin:16px 0 0;col
 .chip[aria-pressed=true] .n{color:#fff}
 
 /* 中途預約 */
-.mid{column-span:all;break-inside:avoid;margin:6px 0 24px;text-align:center;background:#F3E1CC;border-radius:22px;padding:20px 18px}
+.mid{column-span:all;break-inside:avoid;margin:6px 0 24px;text-align:center;background:#F6E7C8;border-radius:22px;padding:20px 18px}
 .mid p{margin:0 0 12px;font:600 17px/1.7 "Noto Serif TC",serif;color:var(--deep)}
 .mid a{display:inline-block;background:#06C755;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 24px}
 
 /* 按狀況分排，每排左右滑 */
 .shelves{padding-top:14px;padding-bottom:10px}
-.shelf{margin-bottom:26px;background:#F3DCC4;border:1px solid var(--line);border-radius:28px;padding:20px 16px 6px;position:relative}
+.shelf{margin-bottom:26px;background:#F8EBCF;border:1px solid var(--line);border-radius:28px;padding:20px 16px 6px;position:relative}
 .shelf .sec-h{flex-wrap:wrap;gap:4px 10px;margin-bottom:12px}
 .shelf .sh-no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font:600 18px/1 "Cormorant Garamond",serif}
 .shelf .sec-h h2{font-size:24px}
 .shelf .cnt{background:var(--ac);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
-.shelf .desc{flex-basis:100%;margin:2px 0 0;color:#6a5f58;font-size:14.5px}
+.shelf .desc{flex-basis:100%;margin:2px 0 0;color:#56635A;font-size:14.5px}
 .shelf .rail{padding-left:0;padding-right:0}
 .shelf .sec-h{scroll-margin-top:150px}
 /* 同一排卡片一樣高，內容太長的往下淡出，按鈕固定在底部 */
@@ -114,22 +115,22 @@ h1{font:900 clamp(30px,4.4vw,46px)/1.4 "Noto Serif TC",serif;margin:16px 0 0;col
 
 /* 回饋牆：電腦多欄、手機一欄 */
 .grid{columns:3 320px;column-gap:18px;padding-bottom:40px}
-.fb{break-inside:avoid;margin:0 0 18px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 18px 16px;box-shadow:0 8px 28px rgba(125,90,29,.07);--tag:var(--ac)}
+.fb{break-inside:avoid;margin:0 0 18px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 18px 16px;box-shadow:0 8px 28px rgba(47,68,56,.07);--tag:var(--ac)}
 .tarot{--tag:#6B5A8E}.tune{--tag:#56735F}.candle{--tag:#9A4A33}
 .fb header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .no{font:600 26px/1 "Cormorant Garamond",serif;color:var(--ac2)}
 .tag{background:var(--tag);color:#fff;font-size:13px;font-weight:700;letter-spacing:1.5px;border-radius:999px;padding:3px 12px}
 .fb h3{font:900 19px/1.5 "Noto Serif TC",serif;color:var(--deep);margin:0 0 6px}
-.sub{margin:0 0 12px;color:#5a5560;font-size:15px}
+.sub{margin:0 0 12px;color:#4F5B51;font-size:15px}
 
-.chat{background:#FBF3EA;border-radius:16px;padding:12px 10px;display:grid;gap:9px}
+.chat{background:#FBF3E0;border-radius:16px;padding:12px 10px;display:grid;gap:9px}
 .when{text-align:center;font-size:13px;color:var(--mute);font-weight:700;margin:2px 0}
 .b{display:flex;gap:8px;align-items:flex-start}
 .b p{margin:0;border-radius:18px;padding:8px 13px;max-width:84%;font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
 .b.c p{background:#fff;border-top-left-radius:6px}
 .b.m{justify-content:flex-end}
 .b.m p{background:#BFEFCF;border-top-right-radius:6px}
-.av{flex:0 0 30px;height:30px;border-radius:50%;background:conic-gradient(#9c9490 0 25%,#c9c1bb 0 50%,#8a8a8e 0 75%,#b6a9a0 0);filter:blur(1.5px)}
+.av{flex:0 0 30px;height:30px;border-radius:50%;background:conic-gradient(#A9B89A 0 25%,#D5DCCB 0 50%,#93A48A 0 75%,#C3CDB8 0);filter:blur(1.5px)}
 .av.blank{visibility:hidden}
 .more{display:block;width:100%;margin-top:12px;background:none;border:1.5px dashed var(--ac2);border-radius:12px;padding:8px;color:var(--ac);font-weight:700;font-size:15px}
 .chg{margin-top:12px}
@@ -137,7 +138,7 @@ h1{font:900 clamp(30px,4.4vw,46px)/1.4 "Noto Serif TC",serif;margin:16px 0 0;col
 .chg ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .chg li{border:1.5px solid var(--ac2);border-radius:999px;padding:2px 12px;font-size:14px}
 
-.shot{border-radius:14px;overflow:hidden;background:#FBF3EA;position:relative}
+.shot{border-radius:14px;overflow:hidden;background:#FBF3E0;position:relative}
 .shot canvas{display:block;width:100%;height:auto}
 .shot.clip{max-height:340px}
 .shot.clip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(transparent,var(--card))}
@@ -148,12 +149,12 @@ h1{font:900 clamp(30px,4.4vw,46px)/1.4 "Noto Serif TC",serif;margin:16px 0 0;col
 .quote strong{color:var(--ac);font-weight:900}
 .who{margin:12px 0 0 28px;color:var(--mute);font-size:14px}
 .who::before{content:"";display:inline-block;width:28px;height:2px;background:var(--ac);vertical-align:middle;margin-right:10px}
-.reply{margin:14px 0 0;background:#FBF3EA;border-left:4px solid var(--ac);border-radius:10px;padding:10px 14px;font-size:15px}
+.reply{margin:14px 0 0;background:#FBF3E0;border-left:4px solid var(--ac);border-radius:10px;padding:10px 14px;font-size:15px}
 .empty{text-align:center;color:var(--mute);padding:40px 0}
 
 /* 看完整對話：彈出視窗 */
-dialog{border:0;padding:0;border-radius:24px;width:min(560px,94vw);max-height:88vh;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(60,40,15,.35)}
-dialog::backdrop{background:rgba(59,46,34,.45);backdrop-filter:blur(3px)}
+dialog{border:0;padding:0;border-radius:24px;width:min(560px,94vw);max-height:88vh;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(28,42,34,.35)}
+dialog::backdrop{background:rgba(28,42,34,.5);backdrop-filter:blur(3px)}
 .dl-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--card);border-bottom:1px solid var(--line)}
 .dl-bar span{color:var(--mute);font-size:14px;margin-right:auto}
 .dl-bar button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:14px;white-space:nowrap;flex:none}
@@ -165,7 +166,7 @@ dialog::backdrop{background:rgba(59,46,34,.45);backdrop-filter:blur(3px)}
 .proof{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px;display:grid;gap:10px}
 .proof h4{margin:0;font-size:14px;color:var(--ac);letter-spacing:1px}
 .proof img{display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
-.proof img.ld{width:100%;min-height:220px;background:linear-gradient(90deg,#f6ece1,#fffaf4,#f6ece1);background-size:200% 100%;animation:sh 1.2s linear infinite}
+.proof img.ld{width:100%;min-height:220px;background:linear-gradient(90deg,#F8EBCF,#FFFEFB,#F8EBCF);background-size:200% 100%;animation:sh 1.2s linear infinite}
 @keyframes sh{to{background-position:-200% 0}}
 
 .end{text-align:center;padding-top:10px;padding-bottom:60px}
