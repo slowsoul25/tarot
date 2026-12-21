@@ -116,6 +116,19 @@ h2{font:900 24px/1.4 var(--serif);color:var(--deep);margin:0 0 14px}
 .full p,.how .full p:first-child{font:inherit;font-size:16px;line-height:1.85;color:var(--text);margin:8px 0 12px}
 @media(min-width:880px){.row3{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
 
+/* 五個主題 */
+.pts li{align-content:start}
+.pts span{text-wrap:balance}
+.pts em{font-style:normal;display:inline-block}
+.five{margin-top:16px;background:var(--soft);border-radius:18px;padding:18px 18px 8px}
+.five h3{font:900 19px/1.5 var(--serif);color:var(--deep);margin:0 0 4px}
+.five ul{list-style:none;margin:0;padding:0}
+.five li{padding:11px 0;border-top:1px solid var(--line)}
+.five li:first-child{border-top:0}
+.five b{display:block;font:900 17px/1.5 var(--serif);color:var(--ink)}
+.five span{display:block;font-size:15.5px;line-height:1.65;color:var(--text);text-wrap:pretty}
+@media(min-width:880px){.five{padding-bottom:18px}.five h3{margin-bottom:10px}.five ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.five li{padding:0;border:0}.five span{margin-top:4px;font-size:15px}}
+
 /* 客人回饋圖 */
 .gal{position:relative}
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,4vw,40px);scrollbar-width:none;
@@ -244,13 +257,22 @@ footer i{font:italic 600 18px var(--en);color:var(--ac)}
       <ol class="pts row3">
         <li><i>1</i><b>跟我說你想處理的事</b><span>不用另外約時間，也不用當面講</span></li>
         <li><i>2</i><b>我幫你調頻</b><span>開始前跟做完後，各看一次你的狀態</span></li>
-        <li><i>3</i><b>收到一份報告</b><span>你最放不下的是什麼、怎麼來的、現在可以先做什麼，看不懂隨時問我</span></li>
+        <li><i>3</i><b>收到一份報告</b><span><em>你最放不下的是什麼、</em><em>怎麼來的、</em><em>現在可以先做什麼，</em><em>看不懂隨時問我</em></span></li>
       </ol>
       <details class="full"><summary>報告裡會寫什麼</summary>
       <p>報告裡會寫你現在最放不下的是什麼、它是怎麼來的，還有你心裡一直默默在想、卻讓自己很累的那些念頭，我會幫你換成比較好過的想法，最後是你現在可以先做的事，每一項我只挑最重要的五個，不會一次丟一大堆給你</p>
       <p>開始前跟做完後我會各看一次你的狀態，報告裡就看得到你做完有沒有好一點，看完有不懂的地方，隨時可以問我，報告也會一直留著，想回頭看隨時都在</p>
       </details>
-      <div class="topics"><small>可以處理的有</small><span class="t">感情</span><span class="t">壓力</span><span class="t">自我</span></div>
+      <div class="five">
+        <h3>可以調的有這五種</h3>
+        <ul>
+          <li><b>感情</b><span>他忽冷忽熱，分開了還是放不下</span></li>
+          <li><b>工作／金錢</b><span>想換工作又不敢決定，錢一直存不下來</span></li>
+          <li><b>人際／家庭</b><span>很難拒絕別人，家裡的事都是你在扛</span></li>
+          <li><b>壓力</b><span>事情太多，腦袋一直停不下來</span></li>
+          <li><b>自我</b><span>常常懷疑自己，很在意別人怎麼看你</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -259,7 +281,6 @@ footer i{font:italic 600 18px var(--en);color:var(--ac)}
     <div class="gal">
       <button class="arr p" type="button" aria-label="上一則" disabled><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="rail">
-        <button type="button"><img src="healing-fb1.webp" width="1080" height="1920" loading="lazy" alt="客人回饋：吵架後，這次沒有冷戰太久。老師 我要跟你分享！！ 那天調頻個人信念 你不是跟我說我有受害者心態跟不會表達嗎 我想了想，真的有覺得我跟男友吵架時，不會表達想法，常常只覺得自己很委屈，就在那邊難受 結果調頻後這次跟男友吵架，我居然不會有難過！很快就意識到自己要把想法講出來，而不是自己難過，後來我們就很難得沒有冷戰太久耶 （我還是有小小冷靜大概十分鐘才講話😂😂😂） 不過那兩天也真的有比較愛睏，好像都睡不飽😂😂😂 還想要再做感情調頻～"></button>
         <button type="button"><img src="healing-fb2.webp" width="1080" height="1920" loading="lazy" alt="客人回饋：看完調頻報告，直接哭了。天啊我剛剛直接看到掉淚😭 壓力的那一部分，我真的已經習慣到沒感覺了⋯看到報告內容突然發現原來自己一直忽略那些累、壓力，因為我的職位我覺得我需要背負很多的責任，有很多事情我真的會覺得我需要自己來，不放心交給其他人，主管交代的事即便我已經覺得累了，但我會覺得我應該要做到，也應該要做到就會接下來，覺得反正撐一下就好，有時候也累積了一些委屈，我也都沒有對其他人說過🥹"></button>
         <button type="button"><img src="healing-fb3.webp" width="1080" height="1920" loading="lazy" alt="客人回饋：以前一直想抓著這個人。我覺得不知道是不是真的調頻讓我心態轉變蠻多 以前我真的一直不管怎樣就想抓著這個人 現在我更多時候真的知道為自己想了 也越來越清楚自己想要什麼生活 我覺得我很矛盾 我還是會不安也會想知道他會不會回來 可是又會想他回來的生活 真的是我要的嗎"></button>
         <button type="button"><img src="healing-fb4.webp" width="1080" height="1920" loading="lazy" alt="客人回饋：調頻完那天，焦慮突然平復。我昨天還有點焦慮 今天突然平復多了 原來是調頻了 我真的突然平復 昨天半夜一直心情蠻差 就真的是剛剛你傳來前不久 我突然感覺好多了 好像也又有點回到前陣子心態 好像真的調頻後 我心情又穩定多了"></button>
