@@ -179,6 +179,14 @@ h1{font:900 clamp(46px,7.4vw,84px)/1.2 var(--serif);letter-spacing:.08em;margin:
 .win img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 16px 16px;box-shadow:0 0 0 4px var(--bg),0 0 0 5.5px var(--ac2)}
 .win b{display:block;font:900 20px/1.5 var(--serif);color:var(--deep);margin-bottom:4px;text-wrap:balance}
 .win span{color:var(--text);text-wrap:balance}
+.chh{font:900 21px/1.5 var(--serif);color:var(--deep);text-align:center;margin:44px 0 18px}
+.ch{list-style:none;margin:0 auto;padding:0;display:grid;max-width:860px}
+.ch li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:15px 0}
+.ch li+li{border-top:1px dashed var(--line)}
+.ch svg{width:44px;height:24px;overflow:visible}.ch path{fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round}
+.ch span{display:block;color:var(--mute);font-size:15px;line-height:1.6}
+.ch b{display:block;font:900 18px/1.6 var(--serif);color:var(--deep);margin-top:2px}
+@media(min-width:880px){.ch{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}.ch li:nth-child(2){border-top:0}}
 .how .full{margin:26px auto 0;max-width:680px}
 .how .full summary{justify-content:center}
 @media(min-width:880px){.win{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;max-width:980px;margin:0 auto}
@@ -299,12 +307,15 @@ footer i{font:italic 600 18px var(--en);color:var(--ac)}
   <ol class="win">
     <li><img src="heal2-s1.webp" alt="女孩坐在書桌前寫下想處理的事" loading="lazy"><div><b>跟我說你想處理的事</b><span><em>不用另外約時間，</em><em>也不用當面講</em></span></div></li>
     <li><img src="heal2-s2.webp" alt="女孩拉著一條掛著回憶的金線" loading="lazy"><div><b>我幫你調頻</b><span><em>開始前跟做完後，</em><em>各看一次你的狀態</em></span></div></li>
-    <li><img src="heal2-s3.webp" alt="女孩在窗邊看報告" loading="lazy"><div><b>收到一份報告</b><span><em>你最放不下的是什麼、</em><em>怎麼來的、</em><em>現在可以先做什麼，</em><em>看不懂隨時問我</em></span></div></li>
+    <li><img src="heal2-s4.webp" alt="女孩把書放下，在窗邊伸懶腰" loading="lazy"><div><b>日子慢慢變輕鬆</b><span><em>心情平靜很多，</em><em>跟別人相處也沒那麼累</em></span></div></li>
   </ol>
-  <details class="full"><summary>報告裡會寫什麼</summary>
-      <p>報告裡會寫你現在最放不下的是什麼、它是怎麼來的，還有你心裡一直默默在想、卻讓自己很累的那些念頭，我會幫你換成比較好過的想法，最後是你現在可以先做的事，每一項我只挑最重要的五個，不會一次丟一大堆給你</p>
-      <p>開始前跟做完後我會各看一次你的狀態，報告裡就看得到你做完有沒有好一點，看完有不懂的地方，隨時可以問我，報告也會一直留著，想回頭看隨時都在</p>
-  </details>
+  <h3 class="chh">做完之後，你會慢慢發現</h3>
+  <ul class="ch">
+    <li><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M1 15C9 15 13 16 18 12.500c4-3 9-2 9 2s-7 5-9 1 3-8 9-6 9 4.500 16 4.500"/></svg><div><span><em>以前他晚一點回訊息，</em><em>就一直猜</em></span><b><em>可以安心做自己的事了</em></b></div></li>
+    <li><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M1 15C9 15 13 16 18 12.500c4-3 9-2 9 2s-7 5-9 1 3-8 9-6 9 4.500 16 4.500"/></svg><div><span><em>以前不想答應，</em><em>也不好意思拒絕</em></span><b><em>敢直接說不要了</em></b></div></li>
+    <li><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M1 15C9 15 13 16 18 12.500c4-3 9-2 9 2s-7 5-9 1 3-8 9-6 9 4.500 16 4.500"/></svg><div><span><em>以前常常懷疑自己，</em><em>沒什麼自信</em></span><b><em>比較相信自己，</em><em>也知道自己要什麼</em></b></div></li>
+    <li><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M1 15C9 15 13 16 18 12.500c4-3 9-2 9 2s-7 5-9 1 3-8 9-6 9 4.500 16 4.500"/></svg><div><span><em>以前一難過就好幾天</em></span><b><em>會比較快走出來</em></b></div></li>
+  </ul>
 </section>
 
 <section class="band"><div class="wrap">
