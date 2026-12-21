@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>癒心調頻｜慢靈魂</title>
+<meta name="description" content="陪你看看心裡一直放不下的是什麼，它是怎麼來的，再一起慢慢調回來">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* 風格跟客人回饋網站（tarot/feedback）同一套 */
+:root{--bg:#F9EADB;--card:#FFFBF6;--ink:#3B2E22;--mute:#8A7663;--line:#EBD6C0;--ac:#A9812F;--ac2:#D6B47A;--deep:#7D5A1D;--text:#4b4650;--w:1080px;
+  --serif:"Noto Serif TC",serif;--en:"Cormorant Garamond",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+p{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.wrap{max-width:var(--w);margin:0 auto;padding-left:clamp(16px,4vw,40px);padding-right:clamp(16px,4vw,40px)}
+.pic{background:url(https://slowsoul25.github.io/tarot/feedback/avatar.jpg) center/cover no-repeat}
+
+/* 頂部 */
+.top{position:sticky;top:0;z-index:10;background:rgba(249,234,219,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px;font:900 20px/1 var(--serif);color:var(--deep);text-decoration:none;letter-spacing:2px}
+.logo .pic{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--ac2)}
+.logo small{display:block;font:italic 600 14px/1.4 var(--en);color:var(--mute);letter-spacing:1px}
+.line{background:#06C755;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;white-space:nowrap;display:inline-block}
+.top .line{margin-left:auto;font-size:15px;line-height:1.7;padding:10px 18px}
+
+/* 開頭 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:30px 56px;padding-top:38px;padding-bottom:14px;align-items:center}
+@media(min-width:880px){.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);padding-top:48px}}
+.me{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.me .pic{flex:none;width:92px;height:92px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ac2),0 8px 24px rgba(125,90,29,.18)}
+.me b{display:block;font:900 22px/1.3 var(--serif);color:var(--deep)}
+.me span{font:italic 600 18px var(--en);color:var(--ac)}
+.kick{display:inline-block;font:italic 600 17px/1.5 var(--en);letter-spacing:2px;color:var(--ac);border:1.5px solid var(--ac);border-radius:999px;padding:2px 16px}
+h1{font:900 clamp(36px,5vw,52px)/1.35 var(--serif);letter-spacing:3px;margin:14px 0 12px;color:var(--ink)}
+.tagline{font:600 18px/1.85 var(--serif);color:var(--deep);margin:0 0 12px}
+.hello{margin:0;color:var(--text)}
+
+/* 介紹影片 */
+.film-box{max-width:440px;width:100%;margin:0 auto}
+.film{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 10px 30px rgba(125,90,29,.14)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:4/5;background:var(--card)}
+.film .play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border:0;border-radius:50%;
+  background:rgba(255,251,246,.92);box-shadow:0 8px 24px rgba(125,90,29,.28);display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.film .play:hover{transform:scale(1.06)}
+.film .play[hidden]{display:none}
+.film .play svg{width:28px;height:28px;margin-left:5px;fill:var(--ac)}
+
+section{padding-top:40px}
+h2{font:900 24px/1.4 var(--serif);color:var(--deep);margin:0 0 14px}
+
+/* 對號入座 */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 16px;font-size:15px;text-decoration:none;white-space:nowrap}
+.chip:hover{border-color:var(--ac2)}
+.cases{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:880px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.case{background:#F3DCC4;border:1px solid var(--line);border-radius:28px;padding:20px 16px 16px;scroll-margin-top:80px;display:flex;flex-direction:column}
+.case h3{display:flex;align-items:center;gap:12px;font:900 19px/1.5 var(--serif);color:var(--deep);margin:0 0 12px}
+.case h3 i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font:600 19px/1 var(--en);font-variant-numeric:lining-nums}
+.case .in{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 16px;box-shadow:0 6px 20px rgba(125,90,29,.06);flex:1}
+.case .in>p{margin:0 0 14px;color:var(--text)}
+.case .in>p.help{color:var(--ink);background:#FBF3EA;border-left:4px solid var(--ac);border-radius:10px;padding:10px 14px}
+.case .in>p.when{font-size:14px;color:var(--ac);font-weight:700;letter-spacing:1px;margin:0 0 6px}
+.chat{background:#FBF3EA;border-radius:16px;padding:12px 10px;display:grid;gap:9px}
+.b{display:flex;gap:8px;align-items:flex-start}
+.b p{margin:0;border-radius:18px;border-top-left-radius:6px;background:#fff;padding:8px 13px;max-width:86%;font-size:15px;line-height:1.65;overflow-wrap:anywhere}
+.av{flex:0 0 30px;height:30px;border-radius:50%;background:conic-gradient(#9c9490 0 25%,#c9c1bb 0 50%,#8a8a8e 0 75%,#b6a9a0 0);filter:blur(1.5px)}
+
+/* 怎麼進行 */
+.how{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px clamp(18px,4vw,36px) 26px;box-shadow:0 8px 28px rgba(125,90,29,.07)}
+.how p{margin:0 0 14px;color:var(--text)}
+.how p:first-child{font:600 18px/1.85 var(--serif);color:var(--ink)}
+.topics{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.topics small{font-size:14px;font-weight:700;color:var(--ac);letter-spacing:1px;margin-right:4px}
+.topics .t{border:1.5px solid var(--ac2);border-radius:999px;padding:2px 16px;font-size:15px}
+
+.why{display:grid;grid-template-columns:minmax(0,1fr);padding:0;overflow:hidden}
+.why img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+.why div{padding:22px clamp(18px,4vw,36px) 12px}
+@media(min-width:880px){.why{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.why img{aspect-ratio:auto;position:absolute;inset:0}.why .ph{position:relative;padding:0}.why div:last-child{padding:30px 36px 18px}}
+@media(max-width:879px){.why .ph{padding:0}}
+
+/* 客人回饋圖 */
+.gal{position:relative}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,4vw,40px);scrollbar-width:none;
+  margin:0 calc(-1*clamp(16px,4vw,40px));padding:4px clamp(16px,4vw,40px) 16px}
+.rail::-webkit-scrollbar{display:none}
+.rail button{flex:0 0 min(84vw,330px);padding:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);scroll-snap-align:start;box-shadow:0 6px 20px rgba(125,90,29,.1);line-height:0}
+.rail img{display:block;width:100%;height:auto;aspect-ratio:9/16}
+.arr{position:absolute;top:45%;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ac2);background:var(--card);color:var(--deep);box-shadow:0 6px 18px rgba(125,90,29,.18);display:none;place-items:center;padding:0;z-index:2}
+.arr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.arr[disabled]{opacity:.35;cursor:default}
+.arr.p{left:-14px}.arr.n{right:-14px}
+@media(min-width:880px){.arr{display:grid}.rail{margin:0;padding-left:0;padding-right:0;scroll-padding-inline:0}.rail button{flex-basis:calc((100% - 28px)/3)}}
+.big{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%;overflow:auto}
+.big::backdrop{background:rgba(45,34,22,.82)}
+.big img{display:block;margin:0 auto;width:min(100%,560px);height:auto}
+.big button{position:fixed;right:12px;top:12px;width:46px;height:46px;border-radius:50%;border:0;background:var(--card);color:var(--deep);font-size:24px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.more{display:block;margin-top:16px;border:1.5px dashed var(--ac2);border-radius:12px;padding:10px;color:var(--ac);font-weight:700;font-size:15px;text-align:center;text-decoration:none}
+.more:hover{background:var(--card)}
+
+.closing{margin-top:44px;text-align:center;background:#F3E1CC;border-radius:28px;padding:26px 20px 32px}
+.closing p{margin:0 auto 20px;max-width:460px;font:600 18px/1.85 var(--serif);color:var(--deep);text-wrap:balance}
+.closing .line{padding:13px 34px;font-size:17px}
+.thread{width:200px;height:90px;display:block;margin:0 auto 8px;overflow:visible}
+.thread .knot{transform-origin:120px 60px;animation:loosen 7s ease-in-out infinite}
+@keyframes loosen{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35,0.55);opacity:.35}}
+.thread .halo{animation:halo 7s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:.3}50%{opacity:.75}}
+.spark{animation:twinkle 3.2s ease-in-out infinite}
+.spark.s2{animation-delay:1.1s}.spark.s3{animation-delay:2.2s}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
+footer{text-align:center;padding:28px 0 48px;color:var(--mute);font-size:14px}
+footer i{font:italic 600 18px var(--en);color:var(--ac)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><span class="pic"></span><span>慢靈魂<small>slow soul tarot</small></span></a>
+  <a class="line" href="https://lin.ee/l3oV2Fy" target="_blank" rel="noopener">加 LINE</a>
+</div></header>
+
+<div class="hero wrap">
+  <div>
+    <div class="me"><span class="pic" role="img" aria-label="慢靈魂的頭貼"></span><div><b>慢靈魂</b><span>@slowsoul_tarot</span></div></div>
+    <span class="kick">Healing the Knots</span>
+    <h1>癒心調頻</h1>
+    <p class="tagline">陪你看看心裡一直放不下的是什麼，它是怎麼來的，再一起慢慢調回來</p>
+    <p class="hello">最近是不是很累，道理都懂，可是心就是放不下，沒關係，我陪你一起慢慢看</p>
+  </div>
+  <div class="film-box">
+    <h2>癒心調頻是什麼</h2>
+    <div class="film">
+      <video controls playsinline preload="metadata" poster="healing-intro.jpg" width="864" height="1080" aria-label="癒心調頻介紹影片">
+        <source src="healing-intro.mp4" type="video/mp4">
+      </video>
+      <button class="play" type="button" aria-label="播放介紹影片" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>你最近是不是也這樣</h2>
+    <nav class="chips">
+      <a class="chip" href="#c1">他忽冷忽熱</a>
+      <a class="chip" href="#c2">吵架後他不講話</a>
+      <a class="chip" href="#c3">分開了還放不下</a>
+      <a class="chip" href="#c4">焦慮，壓力好大</a>
+    </nav>
+    <div class="cases">
+      <article class="case" id="c1">
+        <h3><i>1</i>他忽冷忽熱，你的心跟著上上下下</h3>
+        <div class="in">
+          <p>他熱的時候你覺得什麼都好，他一冷下來，你就開始亂想，手機拿起來又放下，等一則訊息等到什麼事都做不下去</p>
+          <p class="help">癒心調頻會幫你找出來，為什麼他態度一變你就這麼不安，慢慢地，他今天熱也好冷也好，你都能好好過自己的日子</p>
+          <p class="when">客人說</p>
+          <div class="chat">
+            <div class="b"><span class="av"></span><p>最近有放下忽冷忽熱的曖昧對象了！</p></div>
+            <div class="b"><span class="av"></span><p>我今天似乎真的沒有這麼焦慮 也比較可以專注做自己的事 不過還是會習慣看手機有沒有他的消息 但如果沒有收到消息 似乎也沒有太多失落的感受</p></div>
+          </div>
+        </div>
+      </article>
+      <article class="case" id="c2">
+        <h3><i>2</i>吵架之後，他就不講話了</h3>
+        <div class="in">
+          <p>你想好好聊，又怕一開口又吵起來，兩個人就這樣僵著，誰都不知道怎麼先開口</p>
+          <p class="help">癒心調頻會幫你看看你們到底是哪裡過不去，先讓兩個人的心都軟一點，也可以兩個人一起做，把你跟他一起看、一起慢慢調整</p>
+          <p class="when">客人說</p>
+          <div class="chat">
+            <div class="b"><span class="av"></span><p>他現在主動跟我說話跟我示好了</p></div>
+            <div class="b"><span class="av"></span><p>才剛調完而已 感覺我跟他都有點效果🥹</p></div>
+          </div>
+        </div>
+      </article>
+      <article class="case" id="c3">
+        <h3><i>3</i>已經分開了，還是放不下他</h3>
+        <div class="in">
+          <p>你也知道該往前走了，可是一想到他還是會難過，滑到他的限動，心情又掉下去</p>
+          <p class="help">癒心調頻會幫你找出來，你放不下的到底是什麼，讓你一點一點把心收回來</p>
+          <p class="when">客人說</p>
+          <div class="chat">
+            <div class="b"><span class="av"></span><p>我覺得我最近心態有比較放鬆 還是會去看對方 但好像沒有以前難過</p></div>
+            <div class="b"><span class="av"></span><p>這次調頻之後，我真的瞬間心情可以變的更平靜，甚至不再那麼的執著跟難受</p></div>
+          </div>
+        </div>
+      </article>
+      <article class="case" id="c4">
+        <h3><i>4</i>一直焦慮，想很多，壓力好大</h3>
+        <div class="in">
+          <p>不只是感情，工作和家裡的事也壓在你身上，明明很累，躺在床上腦袋還是一直轉</p>
+          <p class="help">癒心調頻會幫你找出這些壓力是從哪裡來的，讓你沒那麼容易心慌，難過的事還是會有，只是你會比較快好起來</p>
+          <p class="when">客人說</p>
+          <div class="chat">
+            <div class="b"><span class="av"></span><p>我今天看到的時候手都在抖⋯可是！我很意外我後來的一切都很平靜耶～換作以前我一定不會如此冷靜</p></div>
+            <div class="b"><span class="av"></span><p>我還是會內耗糾結，但好像沒有前幾次這麼焦慮？！我會對自己說那些都不是我的責任，感覺就輕了一些</p></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>癒心調頻的原理</h2>
+    <div class="how why">
+      <div class="ph"><img src="healing-knot.webp" alt="桌上一條纏成結的細金鍊" loading="lazy"></div>
+      <div>
+      <p>有些事明明過了很久，一想到還是會悶悶的，那是因為當時不知道怎麼辦，只能先放著，久了就在你心裡打了一個結</p>
+      <p>這個結就像受過傷的地方，平常沒什麼感覺，下一次再碰到，還是會想起來當時有多麼痛，所以對方晚一點回訊息，你就開始心慌，也有人會變得很強勢，什麼都要自己決定</p>
+      <p>調頻的時候，我會先找出現在最影響你的是什麼，再看它是從哪件事情來的，然後透過宇宙的能量，把當時留下來的難過慢慢調整修復，像把打結的項鍊一點一點解開</p>
+      <p>結解開之後，你還是會記得這些事，只是想起來的時候沒有這麼難受了，安全感也會慢慢回來，就算遇到難過的事，也會比較快走出來</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>癒心調頻怎麼進行</h2>
+    <div class="how">
+      <p>癒心調頻不用另外約時間，也不用當面講那些很難開口的事</p>
+      <p>你把想處理的事情跟我說，我這邊做完，會把結果整理成一份報告傳給你</p>
+      <p>報告裡會寫你現在最放不下的是什麼、它是怎麼來的，還有你心裡一直默默在想、卻讓自己很累的那些念頭，我會幫你換成比較好過的想法，最後是你現在可以先做的事，每一項我只挑最重要的五個，不會一次丟一大堆給你</p>
+      <p>開始前跟做完後我會各看一次你的狀態，報告裡就看得到你做完有沒有好一點，看完有不懂的地方，隨時可以問我，報告也會一直留著，想回頭看隨時都在</p>
+      <div class="topics"><small>可以處理的有</small><span class="t">感情</span><span class="t">壓力</span><span class="t">自我</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>客人做完之後，跟我說的話</h2>
+    <div class="gal">
+      <button class="arr p" type="button" aria-label="上一則" disabled><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="rail">
+        <button type="button"><img src="healing-fb1.webp" width="1080" height="1920" loading="lazy" alt="客人回饋：吵架後，這次沒有冷戰太久。老師 我要跟你分享！！ 那天調頻個人信念 你不是跟我說我有受害者心態跟不會表達嗎 我想了想，真的有覺得我跟男友吵架時，不會表達想法，常常只覺得自己很委屈，就在那邊難受 結果調頻後這次跟男友吵架，我居然不會有難過！很快就意識到自己要把想法講出來，而不是自己難過，後來我們就很難得沒有冷戰太久耶 （我還是有小小冷靜大概十分鐘才講話😂😂😂） 不過那兩天也真的有比較愛睏，好像都睡不飽😂😂😂 還想要再做感情調頻～"></button>
+        <button type="button"><img src="healing-fb2.webp" width="1080" height="1920" loading="lazy" alt="客人回饋：看完調頻報告，直接哭了。天啊我剛剛直接看到掉淚😭 壓力的那一部分，我真的已經習慣到沒感覺了⋯看到報告內容突然發現原來自己一直忽略那些累、壓力，因為我的職位我覺得我需要背負很多的責任，有很多事情我真的會覺得我需要自己來，不放心交給其他人，主管交代的事即便我已經覺得累了，但我會覺得我應該要做到，也應該要做到就會接下來，覺得反正撐一下就好，有時候也累積了一些委屈，我也都沒有對其他人說過🥹"></button>
+        <button type="button"><img src="healing-fb3.webp" width="1080" height="1920" loading="lazy" alt="客人回饋：以前一直想抓著這個人。我覺得不知道是不是真的調頻讓我心態轉變蠻多 以前我真的一直不管怎樣就想抓著這個人 現在我更多時候真的知道為自己想了 也越來越清楚自己想要什麼生活 我覺得我很矛盾 我還是會不安也會想知道他會不會回來 可是又會想他回來的生活 真的是我要的嗎"></button>
+        <button type="button"><img src="healing-fb4.webp" width="1080" height="1920" loading="lazy" alt="客人回饋：調頻完那天，焦慮突然平復。我昨天還有點焦慮 今天突然平復多了 原來是調頻了 我真的突然平復 昨天半夜一直心情蠻差 就真的是剛剛你傳來前不久 我突然感覺好多了 好像也又有點回到前陣子心態 好像真的調頻後 我心情又穩定多了"></button>
+        <button type="button"><img src="healing-fb5.webp" width="1080" height="1920" loading="lazy" alt="客人回饋：調頻三天後，他釋出和好的訊號。謝謝老師每次都在我最無助的時候給我力量，不離不棄的關心我🥹❤️ 真的給我很多心理支持，每次聊完都多覺得心情好很多。 我們在8/4調頻讓雙方壓力陡降下來，促使感情變得更好，8/7對方有釋出和好的訊號。 調頻真的和老師的魔力真的讓我感覺自己心裡的焦慮感少很多，不再一直卡在那個負面情緒裡，我會先順著這個平靜的感覺走，希望我們會越來越好💖"></button>
+        <button type="button"><img src="healing-fb6.webp" width="1080" height="1920" loading="lazy" alt="客人回饋：調頻完，心裡輕鬆了一點。老師🥹我覺得好準，因為我確實因為我的家庭或成長背景很痛苦，因而導致我可能有那些不好的想法（覺得為什麼壞事都發生在我身上，每次只要好一點，就又會有壞事發生之類的），我也努力改變過那些想法，但就是感覺很根深蒂固的感覺，感情的分析也很準😭 調頻過後，其實我覺得我的內心感受有改變蠻多的耶，也覺得自己的內心彷彿輕鬆了一點 而且我跟他之間關係也蠻緩和的感覺，我沒有再那麼那麼的不安全感受，而且遇到一些事我也可以比較快調適"></button>
+        <button type="button"><img src="healing-fb7.webp" width="1080" height="1920" loading="lazy" alt="客人回饋：調頻真的好神奇。天啊🤣調頻真的好神奇，我都沒有跟妳提到最近有煩惱財務的部分還有睡眠品質不太好，都被檢測出來了⋯⋯ 我真的是遇到事情能自己解決就自己處理，也不希望出錯、跟別人相處的時候也大部分都是迎合他人的想法，吃什麼去哪裡玩都行，除非對方直接對我說：讓你決定，不然我都會以他們的喜好為優先考慮🫣 我會開始試著表達自己的想法的🥺 謝謝老師，我會在努力調整自己的🥰"></button>
+        <button type="button"><img src="healing-fb8.webp" width="1080" height="1920" loading="lazy" alt="客人回饋：還是會難過，但很快就好起來。老師～～調頻後這陣子我感覺雖然有時候還是會有讓我難過或失望的事情，可是我很快就能調整回來，這是我以前沒辦法做到的，而且相對內心也會平穩很多⋯"></button>
+        <button type="button"><img src="healing-fb9.webp" width="1080" height="1920" loading="lazy" alt="客人回饋：工作、錢、家裡，壓力都對上了。壓力程度沒想到那麼高 第一塊-對，工作上需要做很多決定且有時間性的⋯ 財務的確蠻多要負擔的⋯ 第三塊-沒有一個屬於自己的空間可以好好待著，的確是!! 老師說：對呀95%真的蠻高的😂 不過也難怪啦，工作要協調、家裡又要顧，連休息的地方都沒有，等於一整天都沒有可以真的放鬆的時候，腦袋會亂也是正常的"></button>
+      </div>
+      <button class="arr n" type="button" aria-label="下一則"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <a class="more" href="https://slowsoul25.github.io/tarot/feedback/?tag=%E9%9D%88%E6%93%BA%E8%AA%BF%E9%A0%BB" target="_blank" rel="noopener">看更多客人回饋</a>
+  </section>
+
+  <div class="closing">
+    <svg class="thread" viewBox="0 0 240 120" aria-hidden="true">
+      <defs>
+        <radialGradient id="h" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F3DFA9"/><stop offset="1" stop-color="#F3DFA9" stop-opacity="0"/></radialGradient>
+        <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#B8914F" stop-opacity="0"/><stop offset=".25" stop-color="#C9A462"/><stop offset=".75" stop-color="#C9A462"/><stop offset="1" stop-color="#B8914F" stop-opacity="0"/></linearGradient>
+      </defs>
+      <circle class="halo" cx="120" cy="60" r="46" fill="url(#h)"/>
+      <path d="M0 64 C40 74 70 50 100 60" fill="none" stroke="url(#g)" stroke-width="1.6"/>
+      <path d="M140 60 C170 70 200 48 240 58" fill="none" stroke="url(#g)" stroke-width="1.6"/>
+      <g class="knot" fill="none" stroke="#C9A462" stroke-width="1.6" stroke-linecap="round">
+        <path d="M100 60 C108 62 112 44 124 46 C136 48 132 70 120 72 C108 74 104 58 116 56 C128 54 132 60 140 60"/>
+      </g>
+      <circle class="spark" cx="62" cy="40" r="1.8" fill="#C9A462"/>
+      <circle class="spark s2" cx="182" cy="36" r="1.5" fill="#C9A462"/>
+      <circle class="spark s3" cx="150" cy="92" r="1.3" fill="#C9A462"/>
+    </svg>
+    <p>如果你最近覺得自己一直在原地繞，或是有一段關係讓你很累卻又放不下，可以來找我聊聊看</p>
+    <a class="line" href="https://lin.ee/l3oV2Fy" target="_blank" rel="noopener">加 LINE 聊聊</a>
+  </div>
+
+  <footer>慢靈魂　<i>@slowsoul_tarot</i></footer>
+</main>
+<dialog class="big"><img alt=""><button type="button" aria-label="關閉">×</button></dialog>
+<script>
+// 影片還沒播之前只放一顆播放鈕，按了才出現控制列
+(function(){
+  var v=document.querySelector('.film video'),b=document.querySelector('.film .play');
+  v.controls=false;b.hidden=false;
+  function show(){b.hidden=true;v.controls=true}
+  function go(){show();var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  b.addEventListener('click',go);
+  v.addEventListener('click',function(){if(!b.hidden)go()});
+  v.addEventListener('play',show);
+  v.addEventListener('ended',function(){v.controls=false;b.hidden=false;v.load()});
+})();
+</script>
+<script>
+// 回饋圖：電腦用箭頭翻，點圖放大
+(function(){
+  var r=document.querySelector('.rail'),p=document.querySelector('.arr.p'),n=document.querySelector('.arr.n'),d=document.querySelector('.big'),im=d.querySelector('img');
+  function st(){p.disabled=r.scrollLeft<4;n.disabled=r.scrollLeft>r.scrollWidth-r.clientWidth-4}
+  var at=0,tm;function w(){return r.children[0].getBoundingClientRect().width+14}
+  function go(k){var m=r.scrollWidth-r.clientWidth;at=Math.max(0,Math.min(Math.ceil(m/w()-.05),at+k));clearTimeout(tm);r.scrollTo({left:Math.min(m,at*w()),behavior:'smooth'})}
+  r.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){at=Math.round(r.scrollLeft/w())},250)},{passive:true});
+  p.onclick=function(){go(-1)};n.onclick=function(){go(1)};r.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);st();
+  r.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=b.querySelector('img');im.src=i.src;im.alt=i.alt;d.showModal();d.scrollTop=0});
+  d.addEventListener('click',function(){d.close()});
+})();
+</script>
+</body>
+</html>
