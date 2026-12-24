@@ -247,80 +247,73 @@ h2{font-size:24px;margin:10px 0 4px}
 .cta .next{font-family:"Noto Serif TC",serif;font-weight:700;font-size:16.5px;color:#2f5a40;text-align:center;line-height:1.9;margin:0 0 14px}
 .cta .next:empty{display:none}
 .foot{text-align:center;font-size:12px;color:var(--sub);margin-top:30px;opacity:.8}
-/* 1224 質感 */
-body{background:
-  radial-gradient(ellipse 80% 50% at 50% -5%,rgba(255,236,196,.9),transparent 70%),
-  radial-gradient(ellipse 60% 40% at 100% 100%,rgba(222,230,208,.55),transparent 70%),
-  radial-gradient(ellipse 60% 40% at 0% 70%,rgba(246,226,196,.6),transparent 70%),
-  #FBF3E2}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-body:after{content:"";position:fixed;inset:10px;pointer-events:none;z-index:0;border:1px solid rgba(201,166,107,.35);border-radius:22px;box-shadow:inset 0 0 0 4px rgba(251,243,226,.6),inset 0 0 0 5px rgba(201,166,107,.18)}
-.brand{font-size:17px;letter-spacing:.35em;padding-left:.35em}
-.brand small{font-family:"Noto Serif TC",serif;font-style:italic;letter-spacing:.3em;margin-top:2px}
-.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px auto 0;color:var(--gold)}
-.orn:before,.orn:after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold2))}
-.orn:after{transform:scaleX(-1)}
-.orn svg{width:46px;height:14px}
-.dots{margin:12px 0 4px}
-.dots i{width:6px;height:6px;background:transparent;border:1px solid var(--gold2)}
-.dots i.on{background:var(--gold);border-color:var(--gold);box-shadow:0 0 8px rgba(201,166,107,.6)}
-h1,h2{letter-spacing:.06em}
-h1:after,h2:after{content:"✦";display:block;font-size:11px;color:var(--gold);letter-spacing:0;margin-top:6px;opacity:.85}
-#s3 h2:after{content:none}
-.lead{color:#5d6a5f;letter-spacing:.03em}
-/* 選項卡：象牙色、雙框線 */
-.opt{background:linear-gradient(160deg,#fffdf8 0%,#fdf5e6 100%);border:1px solid rgba(201,166,107,.45);
-  box-shadow:inset 0 0 0 4px rgba(255,253,248,.9),inset 0 0 0 5px rgba(217,188,134,.28),0 6px 18px rgba(140,110,60,.08)}
-.opt:hover{border-color:var(--gold)}
-.opt.sel{background:linear-gradient(160deg,#fff8e8,#f8ebcf);border-color:var(--gold);
-  box-shadow:inset 0 0 0 4px rgba(255,248,232,.9),inset 0 0 0 5px rgba(201,166,107,.6),0 0 0 3px rgba(201,166,107,.18),0 8px 22px rgba(170,130,60,.18)}
-.opt small{color:#6b756c}
-/* 方向大卡 */
-#dirs .opt.big{overflow:hidden;background:linear-gradient(135deg,#fffdf7 0%,#fbf0da 100%)}
-#dirs .opt.big:before{content:"";position:absolute;right:-40px;top:50%;width:190px;height:190px;margin-top:-95px;border-radius:50%;
-  border:1px solid rgba(201,166,107,.22);box-shadow:0 0 0 22px transparent,0 0 0 23px rgba(201,166,107,.12);pointer-events:none}
-#dirs .opt.big:after{background:none}
-#dirs .opt.big:nth-child(1) span:last-child:after,#dirs .opt.big:nth-child(2) span:last-child:after{content:"✦  ·  ✧";position:absolute;right:-118px;top:-26px;font-size:13px;color:rgba(201,166,107,.6);letter-spacing:.2em}
-#dirs .opt.big:nth-child(2){background:linear-gradient(135deg,#fbfcf6 0%,#eef2e2 100%)}
-#dirs .opt.big .ico{width:78px;height:78px;line-height:76px;border-radius:50%;font-size:40px;color:var(--gold);
-  background:radial-gradient(circle,#fffaf0,#f6e8cc);box-shadow:inset 0 0 0 1px rgba(201,166,107,.5),inset 0 0 0 5px #fffaf0,inset 0 0 0 6px rgba(201,166,107,.3),0 6px 16px rgba(170,130,60,.15)}
-#dirs .opt.big span:last-child{position:relative;letter-spacing:.08em}
-#dirs .opt.big small{letter-spacing:.04em}
-/* 按鈕：深綠＋金色內框 */
-.btn{background:linear-gradient(180deg,#34473b,#243329);color:#fbf0d8;letter-spacing:.2em;
-  box-shadow:inset 0 0 0 1px rgba(232,205,150,.55),inset 0 0 0 4px #2b3a30,inset 0 0 0 5px rgba(232,205,150,.25),0 10px 24px rgba(36,51,41,.28)}
-.btn.ghost{color:var(--ink);background:rgba(255,252,245,.6);border:1px solid var(--gold2)}
-/* 首頁 */
-.hero:after{content:"";position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;
-  border:1px dashed rgba(201,166,107,.35);animation:spin 60s linear infinite;pointer-events:none}
-.hero-cards i{box-shadow:0 0 0 1px rgba(201,166,107,.4),0 12px 26px rgba(90,70,40,.25)}
-/* 題目 */
-.q p{letter-spacing:.04em}
-.qn{letter-spacing:.3em}
+/* 1224 頭貼風：照癒心調頻網站 */
+:root{--deep:#2B3A30;--line:#EADCC0;--ac2:#D9BC86}
+body{background:radial-gradient(ellipse 90% 45% at 50% 0%,#FFF6E4,transparent 70%),radial-gradient(ellipse 70% 40% at 0% 100%,#F8EBD6,transparent 70%),radial-gradient(ellipse 70% 40% at 100% 85%,#F9EDD9,transparent 70%),#FEF7E8}
+.top{position:sticky;top:0;z-index:5;background:rgba(254,247,232,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:-28px -22px 0;padding:10px 18px;display:flex;align-items:center;gap:10px}
+.top .pic{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--ac2);background:url(img/avatar.jpg) center/cover}
+.top b{font-family:"Noto Serif TC",serif;font-weight:700;font-size:19px;letter-spacing:2px;color:var(--deep);line-height:1.1}
+.top b small{display:block;font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:12.5px;letter-spacing:1px;color:#8a8a7a}
+.top .dots{margin:0 0 0 auto}
+.brand,.orn{display:none}
+.ribbon2{display:block;width:100%;height:34px;margin:18px 0 0}
+.ribbon2 path{fill:none;stroke:url(#rg);stroke-width:1.6;stroke-linecap:round}
+.flower{position:fixed;pointer-events:none;z-index:0;width:150px;opacity:.9;}
+.flower.tl{left:-30px;top:52px}#s0 .ill{width:88%;margin:4px auto 0}#s0 #hBtn{margin-top:22px}
+.flower.br{right:-24px;bottom:-10px;transform:rotate(180deg)}
+.flower:not([src]),.flower[src=""]{display:none}
+.ill{display:block;width:calc(100% + 44px);margin:6px -22px 0;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 46%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 46%,#000 55%,transparent 100%)}
+.ill.wide{width:100%;margin:6px 0 0;border-radius:18px;-webkit-mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,#000 60%,transparent 100%)}
+h1{font-size:34px;font-weight:700;color:var(--deep);letter-spacing:4px;margin-top:6px}
+h2{color:var(--deep);letter-spacing:2px}
+.en{display:block;text-align:center;font-family:Georgia,serif;font-style:italic;font-size:17px;letter-spacing:2px;color:#B08A4E;margin-top:14px}
+.lead{color:var(--sub);font-family:"Noto Serif TC",serif;font-size:15.5px}
+/* 選項：白底圓角，選到變深綠 */
+.opt{background:#fff;border:1px solid #E2D3B3;border-radius:16px;box-shadow:0 2px 8px rgba(120,95,50,.05)}
+.opt:after{display:none}
+.opt:hover{border-color:#C9A66B}
+.opt.sel{background:var(--deep);border-color:var(--deep);color:#fff;box-shadow:0 6px 16px rgba(43,58,48,.22)}
+.opt.sel small{color:rgba(255,255,255,.8)}
+#dirs .opt.big{background:#fff;min-height:170px;padding:30px 26px}
+#dirs .opt.big .ico{width:70px;height:70px;line-height:68px;border-radius:50%;font-size:34px;color:#B08A4E;background:#FEF7E8;border:1.5px solid var(--ac2)}
+#dirs .opt.big.sel .ico{background:rgba(255,255,255,.12);color:#F1D9A6}
+.btn{background:var(--deep);color:#fff;letter-spacing:.12em;box-shadow:0 8px 20px rgba(43,58,48,.22)}
+.btn:not(.ghost):after{display:none}
+.btn.line{background:#06C755;box-shadow:0 8px 20px rgba(6,199,85,.25)}
+.hero:after{display:none}
 /* 結果頁 */
 #s5 .sec h3{display:flex;align-items:center;justify-content:center;gap:10px}
-#s5 .sec h3:before,#s5 .sec h3:after{content:"";height:1px;width:34px;background:linear-gradient(90deg,transparent,var(--gold2))}
+#s5 .sec h3:before,#s5 .sec h3:after{content:"";height:1px;width:34px;background:linear-gradient(90deg,transparent,var(--ac2))}
 #s5 .sec h3:after{transform:scaleX(-1)}
 #s5 .r-heart h3,#s5 .r-todo h3{justify-content:flex-start}
 #s5 .r-heart h3:before,#s5 .r-todo h3:before{content:none}
-.rimg{border:6px solid #fffdf7;box-shadow:0 0 0 1px rgba(201,166,107,.5),0 0 50px rgba(235,200,130,.5),0 16px 36px rgba(90,70,40,.22)}
-.cta{background:linear-gradient(180deg,#fffcf4,#f7ecd4);border:1px solid var(--gold2);
-  box-shadow:inset 0 0 0 5px #fffcf4,inset 0 0 0 6px rgba(201,166,107,.35),0 12px 30px rgba(140,110,60,.12)}
-.cta .lim{background:linear-gradient(90deg,#b8935a,#d4b47c,#b8935a);letter-spacing:.12em}
-.checks li{background:linear-gradient(160deg,#fffdf8,#fbf3e3)}
-.bub{border:1px solid rgba(201,166,107,.25)}
-</style>
+#s5 .cname{display:none}
+.rimg{border:5px solid #fff;box-shadow:0 0 0 1px var(--line),0 0 44px rgba(235,200,130,.45),0 14px 32px rgba(90,70,40,.2)}
+.cta{background:#fff;border:1px solid var(--line);box-shadow:0 10px 28px rgba(120,95,50,.08)}
+.checks li{background:#fff}/* 1224 人物動畫：蠟燭頁、抽牌頁 */
+.scene{position:relative;width:calc(100% + 44px);margin:4px -22px 0;aspect-ratio:720/914}
+.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.candle-hit{position:absolute;left:67%;top:51%;width:120px;height:120px;margin:-70px 0 0 -60px;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.candle-hit .ring{position:absolute;inset:0;width:100%;height:100%;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.94);opacity:.75}50%{transform:scale(1.04);opacity:1}}
+.candle-hit .hint{position:absolute;left:0;right:0;bottom:-26px;text-align:center;font-family:"Noto Serif TC",serif;font-size:13px;letter-spacing:.3em;color:#8a6a3a;font-weight:700;text-shadow:0 0 6px #fffaf0,0 0 10px #fffaf0}
+.candle-hit .halo{left:50%;top:50%}
+.candle-hit.lit .ring,.candle-hit.lit .hint{opacity:0;transition:opacity .8s;animation:none}
+.candle-hit.lit .halo{width:240px;height:240px;margin:-120px;opacity:.55}
+#cScene .breathe-guide{position:absolute;left:0;right:0;bottom:2%;height:150px;margin:0}
+#pScene .arc{position:absolute;left:0;right:0;top:calc(56% - 60px);margin:0;height:auto}
+#pScene .arc .slot{top:60px}</style>
 </head>
 <body>
 <canvas id="sparks"></canvas>
 <div class="wrap">
-  <div class="brand">慢靈魂<small>slow soul tarot</small></div>
-  <div class="orn"><svg viewBox="0 0 46 14" fill="currentColor"><path d="M23 1.5l1.3 4.2 4.2 1.3-4.2 1.3L23 12.5l-1.3-4.2L17.5 7l4.2-1.3z"/><circle cx="10" cy="7" r="1.3"/><circle cx="36" cy="7" r="1.3"/><circle cx="3" cy="7" r=".8"/><circle cx="43" cy="7" r=".8"/></svg></div>
-  <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="0" x2="400"><stop stop-color="#E3C98C" stop-opacity="0"/><stop offset=".2" stop-color="#E3C98C"/><stop offset=".5" stop-color="#B8914F"/><stop offset=".8" stop-color="#E3C98C"/><stop offset="1" stop-color="#E3C98C" stop-opacity="0"/></linearGradient></svg>
+  <header class="top"><span class="pic"></span><b>慢靈魂<small>slow soul tarot</small></b><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></header>
 
   <!-- 0 首頁 -->
   <section class="screen active" id="s0">
+    <img class="ill" src="img/il_home.png" alt="" onload="document.querySelector('.hero').style.display='none'" onerror="this.remove()">
+    <span class="en">A card for today</span>
     <h1 id="hTitle"></h1>
     <p class="lead" id="hLead"></p>
     <div class="hero">
@@ -329,6 +322,7 @@ h1:after,h2:after{content:"✦";display:block;font-size:11px;color:var(--gold);l
     </div>
     <button class="btn" data-go="s1" id="hBtn"></button>
     <p class="note" id="hNote"></p>
+    <svg class="ribbon2" viewBox="0 0 400 34" preserveAspectRatio="none"><path d="M0 22 C70 22 110 26 150 16 c28 -7 52 -6 52 6 s-30 12 -40 2 s14 -20 40 -14 S300 22 400 14"/></svg>
   </section>
 
   <!-- 1 選方向 -->
@@ -357,14 +351,15 @@ h1:after,h2:after{content:"✦";display:block;font-size:11px;color:var(--gold);l
   <section class="screen" id="sC">
     <h2 id="cTitle">先點一根蠟燭</h2>
     <p class="lead" id="cLead">按住蠟燭，讓火慢慢亮起來</p>
-    <div class="candle-wrap" id="candle">
-      <div class="halo"></div>
-      <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#efe3c8" stroke-width="2"/><circle id="ringP" cx="60" cy="60" r="54" fill="none" stroke="#C9A66B" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3" transform="rotate(-90 60 60)"/></svg>
-      <div class="flame"><i></i></div>
-      <div class="wick"></div>
-      <div class="wax"><span></span></div>
+    <div class="scene" id="cScene">
+      <video id="cVid" muted playsinline preload="auto" poster="img/c_still.png" src="img/c_light.mp4"></video>
+      <div class="candle-hit" id="candle">
+        <div class="halo"></div>
+        <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,250,238,.85)" stroke-width="2.5"/><circle id="ringP" cx="60" cy="60" r="54" fill="none" stroke="#C9A66B" stroke-width="3" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3" transform="rotate(-90 60 60)"/></svg>
+        <span class="hint">按住</span>
+      </div>
+      <div class="breathe-guide" id="bGuide"><div class="bcircle" id="bCircle"></div><div class="btext" id="bText"></div><div class="bcount" id="bCount"></div></div>
     </div>
-    <div class="breathe-guide" id="bGuide"><div class="bcircle" id="bCircle"></div><div class="btext" id="bText"></div><div class="bcount" id="bCount"></div></div>
     <button class="back" id="skipBreath" style="display:none">直接抽牌 ›</button>
   </section>
 
@@ -372,9 +367,11 @@ h1:after,h2:after{content:"✦";display:block;font-size:11px;color:var(--gold);l
   <section class="screen" id="s4">
     <h2 id="pickTitle">想著他，選一張</h2>
     <p class="breath" id="breath">牌攤開了，滑過去，停在最有感覺的那一張</p>
-    <div class="arc" id="pick"></div>
+    <div class="scene" id="pScene">
+      <video id="pVid" muted playsinline loop preload="auto" poster="img/p_still.png" src="img/p_loop.mp4"></video>
+      <div class="arc" id="pick"></div>
+    </div>
   </section>
-
   <!-- 5 結果 -->
   <section class="screen" id="s5">
     <img class="rimg" id="rImg" alt="">
@@ -385,6 +382,7 @@ h1:after,h2:after{content:"✦";display:block;font-size:11px;color:var(--gold);l
     <div class="sec r-letter"><h3>牌想對你說</h3><p id="rMsg"></p><div class="sign">慢靈魂</div></div>
     <div class="sec r-todo"><h3>這幾天先試試</h3><ul class="checks" id="rActs"></ul></div>
     <div class="cta">
+      <img class="ill wide" loading="lazy" src="img/il_cta.png" alt="" onerror="this.remove()" style="margin:-8px 0 14px">
       <p class="next" id="rNext"></p>
       <span class="lim">$299 體驗諮詢・限量名額</span>
       <h3 id="ctaTitle">$299 體驗諮詢</h3>
@@ -396,14 +394,17 @@ h1:after,h2:after{content:"✦";display:block;font-size:11px;color:var(--gold);l
     </div>
     <p class="today" id="todayNote">今天的牌已經抽好了<br>明天再來，看看它想跟你說什麼</p>
     <div class="sec in" style="margin-top:26px"><h3 id="faqTitle">大家常問的問題</h3><div class="bubs" id="bubs"></div><p class="note" id="faqNote"></p></div>
+    <img class="ill wide" loading="lazy" src="img/il_result.png" alt="" onerror="this.remove()" style="margin-top:24px">
     <p class="foot">牌是幫你把狀況看清楚的參考，接下來怎麼走，還是看你自己的選擇</p>
   </section>
 </div>
+<img class="flower tl" src="img/flower_t.png" alt="" onerror="this.remove()"><img class="flower br" src="img/flower_t.png" alt="" onerror="this.remove()">
 <canvas id="burst"></canvas>
 <div id="loading"><div class="orb"><div class="moon" style="position:absolute;left:17px;top:17px;margin:0"></div><i></i><i></i><i></i></div><div id="loadTxt">正在幫你看這張牌⋯</div></div>
 <div id="toast">已複製，正在打開 LINE</div>
 
 <script src="data.js"></script>
+<script src="msg.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const st={d:null,s:null,a:[null,null,null],card:null};
@@ -455,7 +456,7 @@ function showQ(qi){
 /* 點蠟燭＋呼吸 */
 let holdT=null,holdP=0,lit=false,breathTimers=[];
 function startCandle(){
-  lit=false;holdP=0;$("candle").classList.remove("lit");$("ringP").style.strokeDashoffset=339.3;
+  lit=false;holdP=0;$("candle").classList.remove("lit");{const v=$("cVid");v.onended=null;v.loop=false;v.src="img/c_light.mp4";v.load()}$("ringP").style.strokeDashoffset=339.3;
   $("bGuide").classList.remove("on");$("bText").textContent="";$("bCount").textContent="";$("bCircle").classList.remove("big");
   $("cTitle").textContent="先點一根蠟燭";$("cLead").textContent="按住蠟燭，讓火慢慢亮起來";$("skipBreath").style.display="none";
   show("sC");
@@ -463,9 +464,9 @@ function startCandle(){
 function holdStart(e){if(lit)return;e.preventDefault();clearInterval(holdT);holdT=setInterval(()=>{holdP+=1/18;$("ringP").style.strokeDashoffset=339.3*(1-Math.min(1,holdP));if(holdP>=1){clearInterval(holdT);lightUp()}},66)}
 function holdEnd(){if(lit)return;clearInterval(holdT);const dec=setInterval(()=>{if(lit||holdT===null){clearInterval(dec);return}holdP=Math.max(0,holdP-1/10);$("ringP").style.strokeDashoffset=339.3*(1-holdP);if(holdP<=0)clearInterval(dec)},60)}
 function lightUp(){
-  lit=true;$("candle").classList.add("lit");
+  lit=true;$("candle").classList.add("lit");{const v=$("cVid");v.onended=()=>{v.onended=null;v.src="img/c_loop.mp4";v.loop=true;v.play().catch(()=>{})};v.play().catch(()=>{})}
   $("cTitle").textContent="火點亮了";$("cLead").textContent=st.d==="work"?"跟著光圈，深呼吸一次，想著這件事":"跟著光圈，深呼吸一次，想著他";
-  setTimeout(breathe,1400);
+  setTimeout(breathe,3600);
 }
 function breathe(){
   const g=$("bGuide"),c=$("bCircle"),t=$("bText"),n=$("bCount");g.classList.add("on");$("skipBreath").style.display="block";
@@ -474,7 +475,7 @@ function breathe(){
   breathTimers.push(setTimeout(()=>{c.classList.remove("big");t.textContent="吐氣"},3500));
   breathTimers.push(setTimeout(toPick,7200));
 }
-function toPick(){breathTimers.forEach(clearTimeout);breathTimers=[];buildArc();show("s4");setTimeout(shuffleArc,400)}
+function toPick(){breathTimers.forEach(clearTimeout);breathTimers=[];buildArc();show("s4");$("pVid").play().catch(()=>{});setTimeout(shuffleArc,400)}
 $("candle").addEventListener("pointerdown",holdStart);
 ["pointerup","pointerleave","pointercancel"].forEach(ev=>$("candle").addEventListener(ev,holdEnd));
 $("skipBreath").onclick=toPick;
@@ -532,7 +533,8 @@ function fill(){
   $("rActs").querySelectorAll("li").forEach(li=>li.onclick=()=>li.classList.toggle("ok"));
   $("rGap").textContent=S.gap||D.gap;
   $("rInvite").textContent=D.invite;
-  const ans=D.ansJoin?D.ansJoin.replace("{a1}",q[0].o[A[0]]).replace("{a2}",q[1].o[A[1]]).replace("{a3}",q[2].o[A[2]]):q.map((qq,i)=>`${qq.t.replace(/？$/,"")}：${qq.o[A[i]]}`).join("、");
+  const MA=(window.MSG_A||{})[st.s];
+  const ans=MA?A.map((x,i)=>MA[i][x]).join("，"):D.ansJoin?D.ansJoin.replace("{a1}",q[0].o[A[0]]).replace("{a2}",q[1].o[A[1]]).replace("{a3}",q[2].o[A[2]]):q.map((qq,i)=>`${qq.t.replace(/？$/,"")}：${qq.o[A[i]]}`).join("、");
   if(S.inviteTitle||D.inviteTitle) $("ctaTitle").textContent=S.inviteTitle||D.inviteTitle;
   st.msg=(S.msgTpl||D.msgTpl).replace("{sit}",S.name).replace("{ans}",ans).replace("{card}",C.name);
   $("msgText").textContent=st.msg;
