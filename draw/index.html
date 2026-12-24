@@ -92,6 +92,11 @@ h2{font-size:24px;margin:10px 0 4px}
 #sits .opt small{font-size:11.5px;line-height:1.5;margin-top:3px}
 #sits .opt:last-child:nth-child(odd){grid-column:1/-1}
 .opt.big{padding:22px 10px;font-size:19px}
+/* 1224 晚：方向上下兩個大塊 */
+#dirs{gap:16px;margin-top:22px}
+#dirs .opt.big{display:flex;align-items:center;gap:18px;text-align:left;padding:30px 26px;font-size:24px;border-radius:22px;min-height:150px}
+#dirs .opt.big .ico{font-size:40px;margin:0;width:56px;text-align:center;flex:none}
+#dirs .opt.big small{font-size:14px;margin-top:4px}
 #s3 h2,#sitName2{display:none}
 #s3 #sitName{font-size:13px;color:var(--gold);margin-top:16px}
 .q{margin:14px 0 8px}
@@ -180,6 +185,10 @@ h2{font-size:24px;margin:10px 0 4px}
 .slot.chosen{z-index:20}
 .slot.chosen .in{transform:rotateY(180deg)}
 .slot.chosen .face{box-shadow:0 0 30px rgba(235,200,130,.85),0 10px 24px rgba(90,70,40,.25)}
+/* 1224 晚：牌放大 */
+.arc{height:380px}
+.slot{width:92px;height:138px;margin-left:-46px;transform-origin:50% 470px}
+.slot .bk,.slot .face{border-radius:9px}
 .today{text-align:center;font-family:"Noto Serif TC",serif;font-size:16px;color:var(--sub);margin:22px 0 6px;line-height:1.9}
 #loading{position:fixed;inset:0;z-index:9;background:rgba(254,247,232,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.5s}
 #loading.on{opacity:1;pointer-events:auto}
@@ -211,6 +220,32 @@ h2{font-size:24px;margin:10px 0 4px}
 .bub small{display:block;font-size:11.5px;color:var(--gold)}
 #toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transition:.4s;z-index:10}
 #toast.on{opacity:1;transform:translateX(-50%)}
+/* 1224 晚：結果頁換成慢靈魂自己的版面 */
+#s5 .cname{font-size:20px;letter-spacing:.12em;margin:4px 0 0}
+#s5 .cname:before{content:"你抽到的是";display:block;font-family:"Noto Sans TC",sans-serif;font-weight:400;font-size:12px;letter-spacing:.2em;color:var(--gold)}
+#s5 .sec h3:before{content:none}
+#s5 .sec h3{font-size:13px;font-family:"Noto Sans TC",sans-serif;font-weight:500;letter-spacing:.25em;color:var(--gold)}
+#s5 .r-mood{border-top:0;text-align:center;padding:10px 6px 22px}
+#s5 .r-mood h3{justify-content:center}
+#s5 .r-mood p{font-family:"Noto Serif TC",serif;font-size:16.5px;line-height:2;text-align:center}
+#s5 .r-heart{border-top:0;border-left:3px solid var(--gold2);border-radius:0 14px 14px 0;background:rgba(255,248,232,.8);padding:18px 18px 18px 20px;margin:6px 0 18px}
+#s5 .r-heart .psyT{font-size:21px;line-height:1.6;color:var(--ink);margin:2px 0 10px}
+#s5 .r-heart .psyT:before{content:"「";color:var(--gold)}
+#s5 .r-heart .psyT:after{content:"」";color:var(--gold)}
+#s5 .r-letter{border:1px solid var(--gold2);border-radius:6px;background:#fffdf7;padding:26px 24px 20px;margin:10px 4px 22px;box-shadow:0 10px 26px rgba(120,95,50,.10),inset 0 0 0 5px #fffdf7,inset 0 0 0 6px rgba(217,188,134,.45);transform:rotate(-.6deg)}
+#s5 .r-letter h3{justify-content:center}
+#s5 .r-letter p{font-family:"Noto Serif TC",serif;font-size:16.5px;line-height:2.05}
+#s5 .r-letter .sign{text-align:right;font-family:"Noto Serif TC",serif;font-size:13px;color:var(--gold);margin-top:10px;letter-spacing:.2em}
+#s5 .r-letter .sign:before{content:"✦ "}
+#s5 .r-todo{border-top:0;padding:6px 2px 4px}
+.checks{list-style:none;display:grid;gap:10px;margin-top:4px}
+.checks li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,252,245,.95);border:1px solid #efe5cf;border-radius:14px;padding:13px 14px;font-size:15.5px;cursor:pointer;transition:.25s}
+.checks li i{flex:none;width:20px;height:20px;margin-top:4px;border-radius:50%;border:1.5px solid var(--gold2);position:relative;transition:.25s}
+.checks li.ok{background:#f3f6ee;border-color:#cfdcc8}
+.checks li.ok i{background:var(--sage);border-color:var(--sage)}
+.checks li.ok i:after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.cta .next{font-family:"Noto Serif TC",serif;font-weight:700;font-size:16.5px;color:#2f5a40;text-align:center;line-height:1.9;margin:0 0 14px}
+.cta .next:empty{display:none}
 .foot{text-align:center;font-size:12px;color:var(--sub);margin-top:30px;opacity:.8}
 </style>
 </head>
@@ -236,7 +271,7 @@ h2{font-size:24px;margin:10px 0 4px}
   <section class="screen" id="s1">
     <h2>你想問哪一件事</h2>
     <p class="lead" id="dirNote">選你現在最放不下的那一個</p>
-    <div class="opts two" id="dirs"></div>
+    <div class="opts" id="dirs"></div>
   </section>
 
   <!-- 2 選狀況 -->
@@ -280,12 +315,13 @@ h2{font-size:24px;margin:10px 0 4px}
   <section class="screen" id="s5">
     <img class="rimg" id="rImg" alt="">
     <svg class="ribbon" viewBox="0 0 220 24"><path d="M5 14 C60 2,90 24,110 12 S170 2,215 12" fill="none" stroke="#C9A66B" stroke-width="1.4"/><circle cx="110" cy="12" r="3" fill="#C9A66B"/></svg>
-    <div class="sec"><h3>此刻的你</h3><p id="rEmp"></p></div>
-    <div class="sec"><h3>你的回答</h3><p id="rQ1"></p><p id="rQ2"></p></div>
-    <div class="sec"><h3>為什麼會這樣</h3><div class="psyT" id="rPsyT"></div><p id="rPsy"></p></div>
-    <div class="sec"><h3>這張牌想跟你說的</h3><p id="rMsg"></p></div>
-    <div class="sec"><h3>你可以怎麼做</h3><ol id="rActs"></ol></div>
+    <div class="cname" id="rName"></div>
+    <div class="sec r-mood"><h3>你現在的心情</h3><p id="rEmp"></p><p id="rQ"></p></div>
+    <div class="sec r-heart"><h3>你心裡最在意的</h3><div class="psyT" id="rPsyT"></div><p id="rPsy"></p></div>
+    <div class="sec r-letter"><h3>牌想對你說</h3><p id="rMsg"></p><div class="sign">慢靈魂</div></div>
+    <div class="sec r-todo"><h3>這幾天先試試</h3><ul class="checks" id="rActs"></ul></div>
     <div class="cta">
+      <p class="next" id="rNext"></p>
       <span class="lim">$299 體驗諮詢・限量名額</span>
       <h3 id="ctaTitle">$299 體驗諮詢</h3>
       <p id="rGap"></p>
@@ -324,7 +360,7 @@ function reveal(){
 }
 function opt(html,cls,fn){const b=document.createElement("button");b.className="opt "+(cls||"");b.innerHTML=html;b.onclick=()=>fn(b);return b}
 
-Object.keys(D.dirs).forEach(k=>$("dirs").appendChild(opt(`<span class="ico">${D.dirs[k].ico}</span>${D.dirs[k].name}<small>${D.dirs[k].desc}</small>`,"big",()=>pickDir(k))));
+Object.keys(D.dirs).forEach(k=>$("dirs").appendChild(opt(`<span class="ico">${D.dirs[k].ico}</span><span>${D.dirs[k].name}<small>${D.dirs[k].desc}</small></span>`,"big",()=>pickDir(k))));
 function pickDir(k){
   st.d=k; $("sits").innerHTML="";
   D.dirs[k].sits.forEach(sk=>$("sits").appendChild(opt(`${D.sits[sk].name}<small>${D.sits[sk].desc}</small>`,"",()=>pickSit(sk))));
@@ -364,17 +400,15 @@ function holdStart(e){if(lit)return;e.preventDefault();clearInterval(holdT);hold
 function holdEnd(){if(lit)return;clearInterval(holdT);const dec=setInterval(()=>{if(lit||holdT===null){clearInterval(dec);return}holdP=Math.max(0,holdP-1/10);$("ringP").style.strokeDashoffset=339.3*(1-holdP);if(holdP<=0)clearInterval(dec)},60)}
 function lightUp(){
   lit=true;$("candle").classList.add("lit");
-  $("cTitle").textContent="火點亮了";$("cLead").textContent=st.d==="work"?"跟著光圈，慢慢呼吸三次，想著這件事":"跟著光圈，慢慢呼吸三次，想著他";
+  $("cTitle").textContent="火點亮了";$("cLead").textContent=st.d==="work"?"跟著光圈，深呼吸一次，想著這件事":"跟著光圈，深呼吸一次，想著他";
   setTimeout(breathe,1400);
 }
 function breathe(){
   const g=$("bGuide"),c=$("bCircle"),t=$("bText"),n=$("bCount");g.classList.add("on");$("skipBreath").style.display="block";
   breathTimers.forEach(clearTimeout);breathTimers=[];
-  for(let k=0;k<3;k++){
-    breathTimers.push(setTimeout(()=>{c.classList.add("big");t.textContent="吸氣";n.textContent=`第 ${k+1} 次，共 3 次`},k*6000));
-    breathTimers.push(setTimeout(()=>{c.classList.remove("big");t.textContent="吐氣"},k*6000+3000));
-  }
-  breathTimers.push(setTimeout(toPick,18200));
+  breathTimers.push(setTimeout(()=>{c.classList.add("big");t.textContent="吸氣";n.textContent=""},0));
+  breathTimers.push(setTimeout(()=>{c.classList.remove("big");t.textContent="吐氣"},3500));
+  breathTimers.push(setTimeout(toPick,7200));
 }
 function toPick(){breathTimers.forEach(clearTimeout);breathTimers=[];buildArc();show("s4");setTimeout(shuffleArc,400)}
 $("candle").addEventListener("pointerdown",holdStart);
@@ -382,8 +416,8 @@ $("candle").addEventListener("pointerdown",holdStart);
 $("skipBreath").onclick=toPick;
 
 /* 彎月整排牌 */
-const NC=11;
-function arcT(i){return `rotate(${(i-(NC-1)/2)*4}deg)`}
+const NC=9;
+function arcT(i){return `rotate(${(i-(NC-1)/2)*4.5}deg)`}
 function buildArc(){
   const p=$("pick");p.className="arc";p.innerHTML="";
   for(let i=0;i<NC;i++){const s=document.createElement("div");s.className="slot";s.dataset.i=i;s.style.zIndex=i;s.innerHTML='<div class="in"><div class="bk"></div><div class="face"></div></div>';s.style.transform="rotate(0deg) translateY(30px)";p.appendChild(s)}
@@ -412,7 +446,7 @@ $("pick").addEventListener("click",e=>{
   const src=D.cards[st.card].img;
   c.querySelector(".face").style.backgroundImage=`url(${src})`; $("rImg").src=src;
   [...p.children].forEach(o=>{if(o!==c)o.classList.add("gone")});
-  c.classList.add("chosen"); c.style.transform="translateY(450px) scale(2.1)";
+  c.classList.add("chosen"); c.style.transform="translateY(330px) scale(1.6)";
   setTimeout(()=>burst(c),1250);
   setTimeout(()=>{
     const L=$("loading"),T=$("loadTxt"); L.classList.add("on");
@@ -423,13 +457,15 @@ $("pick").addEventListener("click",e=>{
 
 function fill(){
   const S=D.sits[st.s],q=S.q,A=st.a,C=D.cards[st.card],R=S.read[st.card];
+  $("rName").textContent=C.name;
   $("rEmp").textContent=S.emp;
-  $("rQ1").textContent=q[0].r[A[0]];
-  $("rQ2").textContent=q[1].r[A[1]];
+  $("rQ").textContent=q[0].r[A[0]]+"，"+q[1].r[A[1]];
   $("rPsyT").textContent=q[2].r[A[2]].t;
   $("rPsy").textContent=q[2].r[A[2]].x;
   $("rMsg").textContent=R.m;
-  $("rActs").innerHTML=R.a.map(t=>`<li>${t}</li>`).join("");
+  $("rActs").innerHTML=R.a.slice(0,2).map(t=>`<li><i></i><span>${t}</span></li>`).join("");
+  $("rNext").textContent=R.a[2]||"";
+  $("rActs").querySelectorAll("li").forEach(li=>li.onclick=()=>li.classList.toggle("ok"));
   $("rGap").textContent=S.gap||D.gap;
   $("rInvite").textContent=D.invite;
   const ans=D.ansJoin?D.ansJoin.replace("{a1}",q[0].o[A[0]]).replace("{a2}",q[1].o[A[1]]).replace("{a3}",q[2].o[A[2]]):q.map((qq,i)=>`${qq.t.replace(/？$/,"")}：${qq.o[A[i]]}`).join("、");
