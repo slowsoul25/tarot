@@ -144,6 +144,43 @@ h2{font-size:24px;margin:10px 0 4px}
 #loading .orb i:nth-child(2){animation-delay:-.8s;opacity:.7}
 #loading .orb i:nth-child(3){animation-delay:-1.6s;opacity:.45}
 @keyframes orbit{from{transform:rotate(0) translateX(40px)}to{transform:rotate(360deg) translateX(40px)}}
+/* 蠟燭儀式 */
+.candle-wrap{position:relative;width:200px;height:250px;margin:24px auto 0;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+.candle-wrap .ring{position:absolute;left:40px;top:6px;width:120px;height:120px}
+#ringP{transition:stroke-dashoffset .12s linear}
+.halo{position:absolute;left:50%;top:60px;width:20px;height:20px;margin:-10px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,140,.9),rgba(255,214,140,0) 70%);opacity:0;transition:all 1.6s ease}
+.lit .halo{width:260px;height:260px;margin:-130px;opacity:.85;animation:halo 3s ease-in-out infinite}
+@keyframes halo{50%{opacity:.6;transform:scale(.94)}}
+.wax{position:absolute;left:72px;top:96px;width:56px;height:140px;border-radius:10px 10px 6px 6px;background:linear-gradient(90deg,#f6ecd7,#fffaf0 45%,#efe0c2);box-shadow:0 12px 24px rgba(120,95,50,.18)}
+.wax:before{content:"";position:absolute;left:-6px;right:-6px;bottom:-8px;height:12px;border-radius:50%;background:#e8d7b4}
+.wax span{position:absolute;left:8px;top:-4px;width:40px;height:12px;border-radius:50%;background:#fff6e6;box-shadow:inset 0 -2px 3px rgba(180,150,100,.25)}
+.wick{position:absolute;left:99px;top:80px;width:2px;height:18px;background:#5b4a35;border-radius:2px}
+.flame{position:absolute;left:88px;top:38px;width:24px;height:46px;opacity:0;transform:scale(.2);transform-origin:50% 100%;transition:all .9s cubic-bezier(.2,.8,.2,1)}
+.lit .flame{opacity:1;transform:scale(1)}
+.flame i{position:absolute;inset:0;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 75%,#fff 0,#fff3c4 25%,#ffc46b 55%,rgba(255,150,60,.0) 75%);animation:flick 1.6s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scaleY(1) rotate(-1deg)}30%{transform:scaleY(1.07) rotate(1.5deg)}60%{transform:scaleY(.95) rotate(-2deg)}}
+.lit .ring{opacity:0;transition:opacity .8s}
+.breathe-guide{position:relative;height:150px;margin-top:6px;opacity:0;transition:opacity 1s}
+.breathe-guide.on{opacity:1}
+.screen.active>.breathe-guide{animation:none}
+.breathe-guide:not(.on){opacity:0!important}
+.bcircle{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border-radius:50%;border:1.5px solid rgba(201,166,107,.7);background:radial-gradient(circle,rgba(245,225,180,.35),transparent 70%);transition:transform 3s ease-in-out}
+.bcircle.big{transform:scale(1.9)}
+.btext{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Noto Serif TC",serif;font-weight:700;font-size:20px;color:var(--ink);transition:opacity .5s}
+.bcount{position:absolute;left:0;right:0;bottom:-8px;text-align:center;font-size:12.5px;color:var(--gold);letter-spacing:.1em}
+/* 彎月整排牌 */
+.arc{position:relative;height:330px;margin:0 -22px;overflow:visible}
+.slot{position:absolute;left:50%;top:60px;width:66px;height:99px;margin-left:-33px;transform-origin:50% 420px;transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .6s;cursor:pointer}
+.slot .in{position:relative;width:100%;height:100%;transition:transform 1s cubic-bezier(.3,.6,.2,1) .45s;transform-style:preserve-3d}
+.slot .bk,.slot .face{position:absolute;inset:0;border-radius:7px;backface-visibility:hidden;background-size:cover;background-position:center;box-shadow:0 6px 14px rgba(90,70,40,.2)}
+.slot .bk{background-image:url(img/back.png);background-color:#efe4cc}
+.slot .face{transform:rotateY(180deg);background-color:#efe4cc}
+.arc.ready .slot:hover .bk,.arc.ready .slot.hov .bk{box-shadow:0 0 0 2px rgba(220,190,130,.7),0 10px 22px rgba(200,160,90,.45)}
+.slot.gone{opacity:0}
+.slot.chosen{z-index:20}
+.slot.chosen .in{transform:rotateY(180deg)}
+.slot.chosen .face{box-shadow:0 0 30px rgba(235,200,130,.85),0 10px 24px rgba(90,70,40,.25)}
+.today{text-align:center;font-family:"Noto Serif TC",serif;font-size:16px;color:var(--sub);margin:22px 0 6px;line-height:1.9}
 #loading{position:fixed;inset:0;z-index:9;background:rgba(254,247,232,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.5s}
 #loading.on{opacity:1;pointer-events:auto}
 #loading .moon{width:56px;height:56px;border-radius:50%;box-shadow:inset -12px -4px 0 0 var(--gold);animation:spin 3s linear infinite;margin-bottom:18px}
@@ -217,15 +254,26 @@ h2{font-size:24px;margin:10px 0 4px}
     <div id="qs"></div>
   </section>
 
+  <!-- 3.5 點蠟燭 -->
+  <section class="screen" id="sC">
+    <h2 id="cTitle">先點一根蠟燭</h2>
+    <p class="lead" id="cLead">按住蠟燭，讓火慢慢亮起來</p>
+    <div class="candle-wrap" id="candle">
+      <div class="halo"></div>
+      <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#efe3c8" stroke-width="2"/><circle id="ringP" cx="60" cy="60" r="54" fill="none" stroke="#C9A66B" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3" transform="rotate(-90 60 60)"/></svg>
+      <div class="flame"><i></i></div>
+      <div class="wick"></div>
+      <div class="wax"><span></span></div>
+    </div>
+    <div class="breathe-guide" id="bGuide"><div class="bcircle" id="bCircle"></div><div class="btext" id="bText"></div><div class="bcount" id="bCount"></div></div>
+    <button class="back" id="skipBreath" style="display:none">直接抽牌 ›</button>
+  </section>
+
   <!-- 4 抽牌 -->
   <section class="screen" id="s4">
-    <h2 id="pickTitle">深呼吸，想著他</h2>
-    <p class="breath" id="breath">吸氣，吐氣，選一張你最有感覺的牌</p>
-    <div class="pick" id="pick">
-      <div class="card c0" data-i="0"><div class="in"><div class="bk"></div><div class="face"></div></div></div>
-      <div class="card c1" data-i="1"><div class="in"><div class="bk"></div><div class="face"></div></div></div>
-      <div class="card c2" data-i="2"><div class="in"><div class="bk"></div><div class="face"></div></div></div>
-    </div>
+    <h2 id="pickTitle">想著他，選一張</h2>
+    <p class="breath" id="breath">牌攤開了，滑過去，停在最有感覺的那一張</p>
+    <div class="arc" id="pick"></div>
   </section>
 
   <!-- 5 結果 -->
@@ -246,7 +294,7 @@ h2{font-size:24px;margin:10px 0 4px}
       <button class="btn line" id="copyBtn">複製我的狀況，到 LINE 預約</button>
       <p class="note">複製後會打開官方 LINE，貼上送出就可以</p>
     </div>
-    <button class="btn ghost" id="again">換一個狀況，再抽一次</button>
+    <p class="today" id="todayNote">今天的牌已經抽好了<br>明天再來，看看它想跟你說什麼</p>
     <div class="sec in" style="margin-top:26px"><h3 id="faqTitle">大家常問的問題</h3><div class="bubs" id="bubs"></div><p class="note" id="faqNote"></p></div>
     <p class="foot">牌是幫你把狀況看清楚的參考，接下來怎麼走，還是看你自己的選擇</p>
   </section>
@@ -264,7 +312,7 @@ $("hTitle").innerHTML=D.home.title; $("hLead").textContent=D.home.lead; $("hBtn"
 
 function show(id){
   document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));
-  const n={s0:0,s1:1,s2:1,s3:2,s4:3,s5:4}[id];
+  const n={s0:0,s1:1,s2:1,s3:2,sC:3,s4:3,s5:4}[id];
   document.querySelectorAll(".dots i").forEach((d,i)=>d.classList.toggle("on",i<=n));
   window.scrollTo({top:0});
   if(id==="s5") setTimeout(reveal,150);
@@ -286,7 +334,7 @@ function pickSit(k){
   const S=D.sits[k]; st.s=k; st.a=[null,null,null];
   $("sitName").textContent="你選了「"+S.name+"」";
   showQ(0);
-  $("pickTitle").textContent=st.d==="work"?"深呼吸，想著這件事":"深呼吸，想著他";
+  $("pickTitle").textContent=st.d==="work"?"想著這件事，選一張":"想著他，選一張";
   show("s3");
 }
 function showQ(qi){
@@ -297,24 +345,56 @@ function showQ(qi){
   q.o.forEach((t,i)=>o.appendChild(opt(t,"",b=>{
     if(o.dataset.lock) return; o.dataset.lock=1;
     b.classList.add("sel"); st.a[qi]=i;
-    setTimeout(()=>{ if(qi<2) showQ(qi+1); else {resetPick();show("s4")} },450);
+    setTimeout(()=>{ if(qi<2) showQ(qi+1); else startCandle() },450);
   })));
   box.appendChild(o);
   if(qi>0){const bk=document.createElement("button");bk.className="back";bk.textContent="‹ 上一題";bk.onclick=()=>showQ(qi-1);box.appendChild(bk)}
   $("qs").innerHTML=""; $("qs").appendChild(box);
   window.scrollTo({top:0});
 }
-function resetPick(){
-  const p=$("pick");p.classList.remove("done");
-  p.querySelectorAll(".card").forEach((c,i)=>{c.className="card c"+i;c.querySelector(".face").style.backgroundImage=""});
-  shuffle();
+/* 點蠟燭＋呼吸 */
+let holdT=null,holdP=0,lit=false,breathTimers=[];
+function startCandle(){
+  lit=false;holdP=0;$("candle").classList.remove("lit");$("ringP").style.strokeDashoffset=339.3;
+  $("bGuide").classList.remove("on");$("bText").textContent="";$("bCount").textContent="";$("bCircle").classList.remove("big");
+  $("cTitle").textContent="先點一根蠟燭";$("cLead").textContent="按住蠟燭，讓火慢慢亮起來";$("skipBreath").style.display="none";
+  show("sC");
 }
-function shuffle(){
-  const p=$("pick"),seq=["stack","cutL","stack","cutR","stack","cutL","stack"];
-  p.classList.add("shuffling","stack");
-  let i=0;
-  const step=()=>{p.classList.remove("stack","cutL","cutR");if(i<seq.length){p.classList.add(seq[i++]);setTimeout(step,i===1?700:380)}else{p.classList.remove("shuffling")}};
-  setTimeout(step,500);
+function holdStart(e){if(lit)return;e.preventDefault();clearInterval(holdT);holdT=setInterval(()=>{holdP+=1/18;$("ringP").style.strokeDashoffset=339.3*(1-Math.min(1,holdP));if(holdP>=1){clearInterval(holdT);lightUp()}},66)}
+function holdEnd(){if(lit)return;clearInterval(holdT);const dec=setInterval(()=>{if(lit||holdT===null){clearInterval(dec);return}holdP=Math.max(0,holdP-1/10);$("ringP").style.strokeDashoffset=339.3*(1-holdP);if(holdP<=0)clearInterval(dec)},60)}
+function lightUp(){
+  lit=true;$("candle").classList.add("lit");
+  $("cTitle").textContent="火點亮了";$("cLead").textContent=st.d==="work"?"跟著光圈，慢慢呼吸三次，想著這件事":"跟著光圈，慢慢呼吸三次，想著他";
+  setTimeout(breathe,1400);
+}
+function breathe(){
+  const g=$("bGuide"),c=$("bCircle"),t=$("bText"),n=$("bCount");g.classList.add("on");$("skipBreath").style.display="block";
+  breathTimers.forEach(clearTimeout);breathTimers=[];
+  for(let k=0;k<3;k++){
+    breathTimers.push(setTimeout(()=>{c.classList.add("big");t.textContent="吸氣";n.textContent=`第 ${k+1} 次，共 3 次`},k*6000));
+    breathTimers.push(setTimeout(()=>{c.classList.remove("big");t.textContent="吐氣"},k*6000+3000));
+  }
+  breathTimers.push(setTimeout(toPick,18200));
+}
+function toPick(){breathTimers.forEach(clearTimeout);breathTimers=[];buildArc();show("s4");setTimeout(shuffleArc,400)}
+$("candle").addEventListener("pointerdown",holdStart);
+["pointerup","pointerleave","pointercancel"].forEach(ev=>$("candle").addEventListener(ev,holdEnd));
+$("skipBreath").onclick=toPick;
+
+/* 彎月整排牌 */
+const NC=11;
+function arcT(i){return `rotate(${(i-(NC-1)/2)*4}deg)`}
+function buildArc(){
+  const p=$("pick");p.className="arc";p.innerHTML="";
+  for(let i=0;i<NC;i++){const s=document.createElement("div");s.className="slot";s.dataset.i=i;s.style.zIndex=i;s.innerHTML='<div class="in"><div class="bk"></div><div class="face"></div></div>';s.style.transform="rotate(0deg) translateY(30px)";p.appendChild(s)}
+}
+function shuffleArc(){
+  const p=$("pick"),sl=[...p.children];p.classList.add("shuffling");
+  const cut=(dir)=>sl.forEach((s,i)=>{s.style.transitionDelay="0s";s.style.transform=i%2?`translateX(${dir*46}px) rotate(${dir*4}deg) translateY(30px)`:`translateX(${-dir*46}px) rotate(${-dir*4}deg) translateY(30px)`});
+  const stack=()=>sl.forEach((s,i)=>{s.style.transform=`rotate(${(i%3-1)*1.5}deg) translateY(30px)`});
+  const seq=[()=>cut(1),stack,()=>cut(-1),stack,()=>cut(1),stack];
+  seq.forEach((f,k)=>setTimeout(f,300+k*420));
+  setTimeout(()=>{sl.forEach((s,i)=>{s.style.transitionDelay=(i*0.06)+"s";s.style.transform=arcT(i)});setTimeout(()=>{sl.forEach(s=>s.style.transitionDelay="0s");p.classList.remove("shuffling");p.classList.add("ready")},NC*60+800)},300+seq.length*420+200);
 }
 function burst(el){
   const r=el.getBoundingClientRect(),cv=$("burst"),x=cv.getContext("2d"),dpr=devicePixelRatio;
@@ -325,17 +405,19 @@ function burst(el){
 }
 
 $("pick").addEventListener("click",e=>{
-  const c=e.target.closest(".card"),p=$("pick");
-  if(!c||p.classList.contains("done")||p.classList.contains("shuffling")) return;
-  setTimeout(()=>burst(c),1100);
-  const i=+c.dataset.i; st.card=D.sits[st.s].cards[i]; p.classList.add("done");
+  const c=e.target.closest(".slot"),p=$("pick");
+  if(!c||!p.classList.contains("ready")||p.classList.contains("done")) return;
+  p.classList.add("done");
+  const cs=D.sits[st.s].cards; st.card=cs[Math.floor(Math.random()*cs.length)];
   const src=D.cards[st.card].img;
   c.querySelector(".face").style.backgroundImage=`url(${src})`; $("rImg").src=src;
-  p.querySelectorAll(".card").forEach(o=>o.classList.add(o===c?"chosen":"gone"));
+  [...p.children].forEach(o=>{if(o!==c)o.classList.add("gone")});
+  c.classList.add("chosen"); c.style.transform="translateY(450px) scale(2.1)";
+  setTimeout(()=>burst(c),1250);
   setTimeout(()=>{
     const L=$("loading"),T=$("loadTxt"); L.classList.add("on");
     setTimeout(()=>{T.style.opacity=0;setTimeout(()=>{T.textContent="正在對照你的回答⋯";T.style.opacity=1},400)},1500);
-    setTimeout(()=>{fill();show("s5");L.classList.remove("on");T.textContent="正在幫你看這張牌⋯"},3300);
+    setTimeout(()=>{fill();saveToday();show("s5");L.classList.remove("on");T.textContent="正在幫你看這張牌⋯"},3300);
   },1700);
 });
 
@@ -363,10 +445,22 @@ async function copyText(t){
   try{document.execCommand("copy")}catch(e){} ta.remove();
 }
 $("copyBtn").onclick=async()=>{await copyText(st.msg);const T=$("toast");T.classList.add("on");setTimeout(()=>{T.classList.remove("on");location.href=D.line},900)};
-$("again").onclick=()=>show("s1");
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
 const setT=(id,v)=>{if(v)$(id).textContent=v};
-setT("dirNote",D.dirNote);setT("sitNote",D.sitNote);setT("sitName2",D.qNote);setT("copyBtn",D.inviteBtn);setT("again",D.againBtn);setT("faqTitle",D.faqTitle);setT("faqNote",D.faqNote);setT("toast",D.inviteDone);
+setT("dirNote",D.dirNote);setT("sitNote",D.sitNote);setT("sitName2",D.qNote);setT("copyBtn",D.inviteBtn);
+
+/* 一天只能抽一次 */
+const KEY="slowsoul_draw_v1";
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+if(new URLSearchParams(location.search).has("reset")) localStorage.removeItem(KEY);
+function saveToday(){try{localStorage.setItem(KEY,JSON.stringify({day:today(),d:st.d,s:st.s,a:st.a,card:st.card}))}catch(e){}}
+function loadToday(){try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v&&v.day===today()&&D.sits[v.s])return v}catch(e){}return null}
+const T0=loadToday();
+if(T0){
+  $("hBtn").textContent="看今天的牌";
+  $("hNote").innerHTML="你今天已經抽過了，明天再來抽一張新的";
+  $("hBtn").onclick=()=>{Object.assign(st,{d:T0.d,s:T0.s,a:T0.a,card:T0.card});$("rImg").src=D.cards[st.card].img;fill();show("s5")};
+}setT("faqTitle",D.faqTitle);setT("faqNote",D.faqNote);setT("toast",D.inviteDone);
 $("bubs").innerHTML=D.faq.map(([t,k])=>`<div class="bub">${t}<small>${k}</small></div>`).join("");
 
 (()=>{const c=$("sparks"),x=c.getContext("2d");let w,h,ps=[];
