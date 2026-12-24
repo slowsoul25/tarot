@@ -82,6 +82,25 @@ h2{font-size:24px;margin:10px 0 4px}
 .card.gone{opacity:0;transform:translateY(40px) scale(.9)!important}
 .breath{text-align:center;font-family:"Noto Serif TC",serif;font-size:15px;color:var(--sub);animation:breath 4s ease-in-out infinite}
 @keyframes breath{0%,100%{opacity:.45}50%{opacity:1}}
+/* 1224 簡化：少框、少字、少裝飾 */
+.hero{height:230px;margin:22px 0 26px}
+.hero .hero-img{display:none}
+.hero-cards i{width:96px;margin:0 -10px}
+.opt{box-shadow:none;border-color:#efe5cf;background:rgba(255,252,245,.9);padding:13px 10px;font-size:16px}
+#sits{grid-template-columns:1fr 1fr;gap:10px}
+#sits .opt{padding:14px 8px;font-size:16px}
+#sits .opt small{font-size:11.5px;line-height:1.5;margin-top:3px}
+#sits .opt:last-child:nth-child(odd){grid-column:1/-1}
+.opt.big{padding:22px 10px;font-size:19px}
+#s3 h2,#sitName2{display:none}
+#s3 #sitName{font-size:13px;color:var(--gold);margin-top:16px}
+.q{margin:14px 0 8px}
+.q p{font-size:20px;margin-bottom:6px}
+#s5 .sec{background:none;border:0;border-radius:0;padding:18px 4px;margin:0;border-top:1px solid #eee2c8}
+#s5 .sec:first-of-type{border-top:0}
+#s5 .sec h3{font-size:17px}
+#s5 .cta{background:rgba(255,250,240,.7)}
+.cta{margin-top:20px}
 #loading{position:fixed;inset:0;z-index:9;background:rgba(254,247,232,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.5s}
 #loading.on{opacity:1;pointer-events:auto}
 #loading .moon{width:56px;height:56px;border-radius:50%;box-shadow:inset -12px -4px 0 0 var(--gold);animation:spin 3s linear infinite;margin-bottom:18px}
@@ -129,7 +148,6 @@ h2{font-size:24px;margin:10px 0 4px}
       <img class="hero-img" src="img/hero.png" alt="">
       <div class="hero-cards"><i></i><i></i><i></i></div>
     </div>
-    <div class="tags"><span>陪過 2000+ 位朋友</span><span>感情・工作財運</span><span>三分鐘</span></div>
     <button class="btn" data-go="s1" id="hBtn"></button>
     <p class="note" id="hNote"></p>
   </section>
@@ -225,7 +243,6 @@ function pickSit(k){
   $("sitName").textContent="你選了「"+S.name+"」";
   showQ(0);
   $("pickTitle").textContent=st.d==="work"?"深呼吸，想著這件事":"深呼吸，想著他";
-  if(S.pick) $("breath").textContent=S.pick;
   show("s3");
 }
 function showQ(qi){
@@ -274,6 +291,8 @@ function fill(){
   if(S.inviteTitle||D.inviteTitle) $("ctaTitle").textContent=S.inviteTitle||D.inviteTitle;
   st.msg=(S.msgTpl||D.msgTpl).replace("{sit}",S.name).replace("{ans}",ans).replace("{card}",C.name);
   $("msgText").textContent=st.msg;
+  const tag=st.d==="work"?"工作":"感情";
+  $("bubs").innerHTML=D.faq.filter(f=>f[1]===tag).slice(0,4).map(([t])=>`<div class="bub">${t}</div>`).join("");
 }
 async function copyText(t){
   try{await navigator.clipboard.writeText(t);return true}catch(e){}
@@ -290,7 +309,7 @@ $("bubs").innerHTML=D.faq.map(([t,k])=>`<div class="bub">${t}<small>${k}</small>
 (()=>{const c=$("sparks"),x=c.getContext("2d");let w,h,ps=[];
  function rs(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio}
  rs();addEventListener("resize",rs);
- for(let i=0;i<38;i++)ps.push({x:Math.random(),y:Math.random(),r:Math.random(),p:Math.random()*6.28,v:.0001+Math.random()*.0003});
+ for(let i=0;i<18;i++)ps.push({x:Math.random(),y:Math.random(),r:Math.random(),p:Math.random()*6.28,v:.0001+Math.random()*.0003});
  (function f(t){x.clearRect(0,0,w,h);ps.forEach(q=>{q.y-=q.v;if(q.y<-.02)q.y=1.02;const a=Math.max(0,Math.sin(t*.0011*(1+q.r)+q.p));const R=(.8+q.r*2.4)*devicePixelRatio;
   x.beginPath();x.fillStyle=`rgba(${q.r>.5?"201,166,107":"170,190,160"},${a*.75})`;x.shadowColor="rgba(230,200,140,.9)";x.shadowBlur=8*devicePixelRatio;x.arc(q.x*w,q.y*h,R,0,6.28);x.fill()});requestAnimationFrame(f)})(0)})();
 </script>
