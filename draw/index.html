@@ -278,8 +278,10 @@ h1:after,h2:after{content:"✦";display:block;font-size:11px;color:var(--gold);l
 .opt small{color:#6b756c}
 /* 方向大卡 */
 #dirs .opt.big{overflow:hidden;background:linear-gradient(135deg,#fffdf7 0%,#fbf0da 100%)}
-#dirs .opt.big:before{content:"";position:absolute;right:-30px;top:50%;width:200px;height:200px;margin-top:-100px;border-radius:50%;
-  border:1px solid rgba(201,166,107,.28);box-shadow:0 0 0 18px rgba(201,166,107,.05),0 0 0 19px rgba(201,166,107,.18),0 0 0 44px rgba(201,166,107,.04),0 0 0 45px rgba(201,166,107,.12);pointer-events:none}
+#dirs .opt.big:before{content:"";position:absolute;right:-40px;top:50%;width:190px;height:190px;margin-top:-95px;border-radius:50%;
+  border:1px solid rgba(201,166,107,.22);box-shadow:0 0 0 22px transparent,0 0 0 23px rgba(201,166,107,.12);pointer-events:none}
+#dirs .opt.big:after{background:none}
+#dirs .opt.big:nth-child(1) span:last-child:after,#dirs .opt.big:nth-child(2) span:last-child:after{content:"✦  ·  ✧";position:absolute;right:-118px;top:-26px;font-size:13px;color:rgba(201,166,107,.6);letter-spacing:.2em}
 #dirs .opt.big:nth-child(2){background:linear-gradient(135deg,#fbfcf6 0%,#eef2e2 100%)}
 #dirs .opt.big .ico{width:78px;height:78px;line-height:76px;border-radius:50%;font-size:40px;color:var(--gold);
   background:radial-gradient(circle,#fffaf0,#f6e8cc);box-shadow:inset 0 0 0 1px rgba(201,166,107,.5),inset 0 0 0 5px #fffaf0,inset 0 0 0 6px rgba(201,166,107,.3),0 6px 16px rgba(170,130,60,.15)}
