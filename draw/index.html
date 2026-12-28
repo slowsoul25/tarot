@@ -368,6 +368,22 @@ h2{color:var(--deep);letter-spacing:2px}
 .arc.shuffling .slot{transition-duration:.22s}
 .bcircle{transition-duration:2.3s}
 </style>
+<style id="dirs2">
+/* 1228 選感情或工作：水彩圖卡 */
+#dirs{gap:18px;margin-top:22px}
+#dirs .opt.big{position:relative;overflow:hidden;display:block;min-height:clamp(176px,27vh,236px);padding:0;border:1px solid #DCC591;border-radius:26px;background:#FEF6E7;box-shadow:0 14px 30px rgba(140,108,55,.13),0 2px 5px rgba(140,108,55,.08);transition:transform .25s,box-shadow .25s}
+#dirs .opt.big:before,#dirs .opt.big:after{content:none}
+#dirs .fr{position:absolute;z-index:2;inset:7px;border:1px solid rgba(201,166,107,.5);border-radius:20px;pointer-events:none}
+#dirs .art{position:absolute;right:0;top:0;height:100%;width:59%;object-fit:cover;object-position:50% 46%;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 12%,#000 26%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 12%,#000 26%)}
+#dirs .tx{position:absolute;left:26px;top:50%;transform:translateY(-50%);width:46%;text-align:left;z-index:1}
+#dirs .tx b{display:block;font-family:"Noto Serif TC",serif;font-weight:700;font-size:27px;letter-spacing:.04em;line-height:1.3;color:var(--deep)}
+#dirs .tx b:after{content:"";display:block;width:30px;height:1.5px;background:var(--ac2);margin:10px 0 9px}
+#dirs .opt.big .tx small{display:block;margin:0;font-family:"Noto Sans TC",sans-serif;font-size:14.5px;line-height:1.75;color:#5E6257;text-shadow:0 0 6px #FEF6E7,0 0 6px #FEF6E7}
+#dirs .opt.big:active{transform:scale(.985)}
+#dirs .opt.big.sel{background:#FEF6E7;border-color:#B8935A;box-shadow:0 0 0 2px #B8935A,0 14px 30px rgba(140,108,55,.18)}
+#dirs .opt.big.sel .tx b{color:var(--deep)}
+@media(min-width:700px){#dirs .art{width:50%}}
+</style>
 <style id="talk">
 /* 1228 解析頁新版：像 Yunah 看完牌回你訊息 */
 #s5 .rimg{margin-top:22px}
@@ -529,7 +545,7 @@ function reveal(){
 }
 function opt(html,cls,fn){const b=document.createElement("button");b.className="opt "+(cls||"");b.innerHTML=html;b.onclick=()=>fn(b);return b}
 
-Object.keys(D.dirs).forEach(k=>$("dirs").appendChild(opt(`<span class="ico">${D.dirs[k].ico}</span><span>${D.dirs[k].name}<small>${D.dirs[k].desc}</small></span>`,"big",()=>pickDir(k))));
+Object.keys(D.dirs).forEach(k=>$("dirs").appendChild(opt(`<img class="art" src="img/dir_${k}.webp" alt=""><span class="tx"><b>${D.dirs[k].name}</b><small>${({love:"曖昧、斷聯、復合<br>他現在怎麼想你",work:"換工作、接案<br>創業、收入"})[k]}</small></span><i class="fr"></i>`,"big",()=>pickDir(k))));
 function pickDir(k){
   st.d=k; $("sits").innerHTML="";
   D.dirs[k].sits.forEach(sk=>$("sits").appendChild(opt(`${D.sits[sk].name}<small>${D.sits[sk].desc}</small>`,"",()=>pickSit(sk))));
