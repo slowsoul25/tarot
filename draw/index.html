@@ -353,6 +353,14 @@ h2{color:var(--deep);letter-spacing:2px}
 /* 1228 改回選狀況：感情 8 個，第 8 個泡泡的動畫 */
 #sits .opt:nth-child(8){animation-delay:.42s}
 </style>
+<style id="fast">
+/* 1228 三題同一頁、洗牌和蠟燭加快 */
+#qs .q{margin-top:44px;scroll-margin-top:90px}
+#qs .q:first-child{margin-top:34px}
+#qs .q.done .opt:not(.sel){background:#FBF5E8;border-color:#EFE4CC;color:#9C9483;box-shadow:none}
+.arc.shuffling .slot{transition-duration:.22s}
+.bcircle{transition-duration:2.3s}
+</style>
 </head>
 <body>
 <canvas id="sparks"></canvas>
@@ -484,7 +492,7 @@ function pickDir(k){
 function pickSit(k){
   const S=D.sits[k]; st.s=k; st.a=[null,null,null];
   $("sitName").textContent="你選了「"+S.name+"」";
-  showQ(0);
+  showAllQ();
   $("pickTitle").textContent=st.d==="work"?"想著這件事，選一張":"想著他，選一張";
   show("s3");
 }
@@ -503,6 +511,26 @@ function showQ(qi){
   $("qs").innerHTML=""; $("qs").appendChild(box);
   window.scrollTo({top:0});
 }
+/* 1228 三題放同一頁，三題都選好就去點蠟燭 */
+function showAllQ(){
+  const S=D.sits[st.s],boxes=[];let gone=false;
+  $("qs").innerHTML="";
+  S.q.forEach((q,qi)=>{
+    const box=document.createElement("div"); box.className="q qfade";
+    box.innerHTML=`<p><span class="qn">第 ${qi+1} 題</span>${q.t}</p>`;
+    const o=document.createElement("div"); o.className="opts";
+    q.o.forEach((t,i)=>o.appendChild(opt(t,"",b=>{
+      if(gone) return;
+      o.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));
+      b.classList.add("sel"); st.a[qi]=i; box.classList.add("done");
+      const next=st.a.findIndex(x=>x===null);
+      if(next<0){gone=true;setTimeout(startCandle,600)}
+      else setTimeout(()=>boxes[next].scrollIntoView({behavior:"smooth",block:"start"}),250);
+    })));
+    box.appendChild(o); boxes.push(box); $("qs").appendChild(box);
+  });
+  window.scrollTo({top:0});
+}
 /* 點蠟燭＋呼吸 */
 let holdT=null,holdP=0,lit=false,breathTimers=[];
 function startCandle(){
@@ -511,21 +539,21 @@ function startCandle(){
   $("cTitle").textContent="先點一根蠟燭";$("cLead").textContent="按住蠟燭，讓火慢慢亮起來";$("skipBreath").style.display="none";
   show("sC");
 }
-function holdStart(e){if(lit)return;e.preventDefault();clearInterval(holdT);holdT=setInterval(()=>{holdP+=1/18;$("ringP").style.strokeDashoffset=339.3*(1-Math.min(1,holdP));if(holdP>=1){clearInterval(holdT);lightUp()}},66)}
+function holdStart(e){if(lit)return;e.preventDefault();clearInterval(holdT);holdT=setInterval(()=>{holdP+=1/14;$("ringP").style.strokeDashoffset=339.3*(1-Math.min(1,holdP));if(holdP>=1){clearInterval(holdT);lightUp()}},66)}
 function holdEnd(){if(lit)return;clearInterval(holdT);const dec=setInterval(()=>{if(lit||holdT===null){clearInterval(dec);return}holdP=Math.max(0,holdP-1/10);$("ringP").style.strokeDashoffset=339.3*(1-holdP);if(holdP<=0)clearInterval(dec)},60)}
 function lightUp(){
   lit=true;$("candle").classList.add("lit");{const v=$("cVid");v.onended=()=>{v.onended=null;v.src="img/c_loop.mp4";v.loop=true;v.play().catch(()=>{})};v.play().catch(()=>{})}
   $("cTitle").textContent="火點亮了";$("cLead").textContent=st.d==="work"?"跟著光圈，深呼吸一次，想著這件事":"跟著光圈，深呼吸一次，想著他";
-  setTimeout(breathe,3600);
+  setTimeout(breathe,1800);
 }
 function breathe(){
   const g=$("bGuide"),c=$("bCircle"),t=$("bText"),n=$("bCount");g.classList.add("on");$("skipBreath").style.display="block";
   breathTimers.forEach(clearTimeout);breathTimers=[];
   breathTimers.push(setTimeout(()=>{c.classList.add("big");t.textContent="吸氣";n.textContent=""},0));
-  breathTimers.push(setTimeout(()=>{c.classList.remove("big");t.textContent="吐氣"},3500));
-  breathTimers.push(setTimeout(toPick,7200));
+  breathTimers.push(setTimeout(()=>{c.classList.remove("big");t.textContent="吐氣"},2500));
+  breathTimers.push(setTimeout(toPick,5100));
 }
-function toPick(){breathTimers.forEach(clearTimeout);breathTimers=[];buildArc();show("s4");$("pVid").play().catch(()=>{});setTimeout(shuffleArc,400)}
+function toPick(){breathTimers.forEach(clearTimeout);breathTimers=[];buildArc();show("s4");$("pVid").play().catch(()=>{});setTimeout(shuffleArc,200)}
 $("candle").addEventListener("pointerdown",holdStart);
 ["pointerup","pointerleave","pointercancel"].forEach(ev=>$("candle").addEventListener(ev,holdEnd));
 $("skipBreath").onclick=toPick;
@@ -542,8 +570,8 @@ function shuffleArc(){
   const cut=(dir)=>sl.forEach((s,i)=>{s.style.transitionDelay="0s";s.style.transform=i%2?`translateX(${dir*46}px) rotate(${dir*4}deg) translateY(30px)`:`translateX(${-dir*46}px) rotate(${-dir*4}deg) translateY(30px)`});
   const stack=()=>sl.forEach((s,i)=>{s.style.transform=`rotate(${(i%3-1)*1.5}deg) translateY(30px)`});
   const seq=[()=>cut(1),stack,()=>cut(-1),stack,()=>cut(1),stack];
-  seq.forEach((f,k)=>setTimeout(f,300+k*420));
-  setTimeout(()=>{sl.forEach((s,i)=>{s.style.transitionDelay=(i*0.06)+"s";s.style.transform=arcT(i)});setTimeout(()=>{sl.forEach(s=>s.style.transitionDelay="0s");p.classList.remove("shuffling");p.classList.add("ready")},NC*60+800)},300+seq.length*420+200);
+  seq.forEach((f,k)=>setTimeout(f,150+k*240));
+  setTimeout(()=>{sl.forEach((s,i)=>{s.style.transitionDelay=(i*0.035)+"s";s.style.transform=arcT(i)});setTimeout(()=>{sl.forEach(s=>s.style.transitionDelay="0s");p.classList.remove("shuffling");p.classList.add("ready")},NC*35+600)},150+seq.length*240+100);
 }
 function burst(el){
   const r=el.getBoundingClientRect(),cv=$("burst"),x=cv.getContext("2d"),dpr=devicePixelRatio;
