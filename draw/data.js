@@ -1110,39 +1110,39 @@ window.DRAW = {
   "cards": {
     "1": {
       "name": "等待的月亮",
-      "img": "img/face_1.png"
+      "img": "img/face_1.webp"
     },
     "2": {
       "name": "回家的小燈",
-      "img": "img/face_2.png"
+      "img": "img/face_2.webp"
     },
     "3": {
       "name": "啟程的紙船",
-      "img": "img/face_3.png"
+      "img": "img/face_3.webp"
     },
     "4": {
       "name": "守護的燭火",
-      "img": "img/face_4.png"
+      "img": "img/face_4.webp"
     },
     "5": {
       "name": "種下的種子",
-      "img": "img/face_5.png"
+      "img": "img/face_5.webp"
     },
     "6": {
       "name": "打開的門",
-      "img": "img/face_6.png"
+      "img": "img/face_6.webp"
     },
     "7": {
       "name": "交會的星星",
-      "img": "img/face_7.png"
+      "img": "img/face_7.webp"
     },
     "8": {
       "name": "安靜的湖",
-      "img": "img/face_8.png"
+      "img": "img/face_8.webp"
     },
     "9": {
       "name": "風裡的信",
-      "img": "img/face_9.png"
+      "img": "img/face_9.webp"
     }
   },
   "gap": "這張牌看到的，是你這一邊的心情，他心裡怎麼想、你們接下來會怎麼走，要把他那邊也一起看，才會比較完整",

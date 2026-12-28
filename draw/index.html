@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>抽一張牌｜慢靈魂</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preload" as="script" href="data.js">
+<link rel="preload" as="script" href="msg.js">
+<link rel="preload" as="script" href="data_add.js">
+<link rel="preload" as="script" href="voice.js">
+<link rel="preload" as="script" href="voice_love.js">
+<link rel="preload" as="script" href="voice_work.js">
+<link rel="preload" as="image" href="img/il_home.webp">
 <style>
 :root{--bg:#FEF7E8;--ink:rgb(43,58,48);--sub:rgb(68,80,70);--gold:#B8935A;--gold2:#D9BC86;--sage:#8FA58C;--card:#FFFBF2}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -30,7 +37,7 @@ h2{font-size:24px;margin:10px 0 4px}
 .hero{position:relative;margin:18px 0}
 .hero .hero-img{margin:0}
 .hero-cards{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.hero-cards i{width:22%;aspect-ratio:2/3;border-radius:8px;background:url(img/back.png) center/cover;box-shadow:0 8px 18px rgba(90,70,40,.22);margin:0 -3%;animation:float 5s ease-in-out infinite}
+.hero-cards i{width:22%;aspect-ratio:2/3;border-radius:8px;background:url(img/back.webp) center/cover;box-shadow:0 8px 18px rgba(90,70,40,.22);margin:0 -3%;animation:float 5s ease-in-out infinite}
 .hero-cards i:nth-child(1){transform:rotate(-10deg) translateY(6%);animation-delay:-1s}
 .hero-cards i:nth-child(2){z-index:2;animation-delay:-2.5s}
 .hero-cards i:nth-child(3){transform:rotate(10deg) translateY(6%);animation-delay:-4s}
@@ -60,7 +67,7 @@ h2{font-size:24px;margin:10px 0 4px}
 .card{position:absolute;top:20px;left:50%;width:150px;height:225px;margin-left:-75px;cursor:pointer;perspective:900px;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .6s}
 .card .in{position:relative;width:100%;height:100%;transition:transform .9s;transform-style:preserve-3d}
 .card .bk,.card .face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;background-size:cover;background-position:center;box-shadow:0 10px 26px rgba(90,70,40,.22)}
-.card .bk{background-image:url(img/back.png);background-color:#efe4cc}
+.card .bk{background-image:url(img/back.webp);background-color:#efe4cc}
 .card .face{transform:rotateY(180deg);background-color:#efe4cc}
 .card.c0{transform:translateX(-105px) rotate(-9deg)}
 .card.c1{transform:translateY(-8px)}
@@ -178,7 +185,7 @@ h2{font-size:24px;margin:10px 0 4px}
 .slot{position:absolute;left:50%;top:60px;width:66px;height:99px;margin-left:-33px;transform-origin:50% 420px;transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .6s;cursor:pointer}
 .slot .in{position:relative;width:100%;height:100%;transition:transform 1s cubic-bezier(.3,.6,.2,1) .45s;transform-style:preserve-3d}
 .slot .bk,.slot .face{position:absolute;inset:0;border-radius:7px;backface-visibility:hidden;background-size:cover;background-position:center;box-shadow:0 6px 14px rgba(90,70,40,.2)}
-.slot .bk{background-image:url(img/back.png);background-color:#efe4cc}
+.slot .bk{background-image:url(img/back.webp);background-color:#efe4cc}
 .slot .face{transform:rotateY(180deg);background-color:#efe4cc}
 .arc.ready .slot:hover .bk,.arc.ready .slot.hov .bk{box-shadow:0 0 0 2px rgba(220,190,130,.7),0 10px 22px rgba(200,160,90,.45)}
 .slot.gone{opacity:0}
@@ -405,12 +412,11 @@ h2{color:var(--deep);letter-spacing:2px}
 
   <!-- 0 首頁 -->
   <section class="screen active" id="s0">
-    <img class="ill" src="img/il_home.png" alt="" onload="document.querySelector('.hero').style.display='none'" onerror="this.remove()">
+    <img class="ill" src="img/il_home.webp" width="1200" height="1499" style="height:auto" alt="" onerror="this.remove();document.querySelector('.hero').style.display=''">
     <span class="en">A card for today</span>
     <h1 id="hTitle"></h1>
     <p class="lead" id="hLead"></p>
-    <div class="hero">
-      <img class="hero-img" src="img/hero.png" alt="">
+    <div class="hero" style="display:none">
       <div class="hero-cards"><i></i><i></i><i></i></div>
     </div>
     <button class="btn" data-go="s1" id="hBtn"></button>
@@ -445,7 +451,7 @@ h2{color:var(--deep);letter-spacing:2px}
     <h2 id="cTitle">先點一根蠟燭</h2>
     <p class="lead" id="cLead">按住蠟燭，讓火慢慢亮起來</p>
     <div class="scene" id="cScene">
-      <video id="cVid" muted playsinline preload="auto" poster="img/c_still.png" src="img/c_light.mp4"></video>
+      <video id="cVid" muted playsinline preload="none"></video>
       <div class="candle-hit" id="candle">
         <div class="halo"></div>
         <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,250,238,.85)" stroke-width="2.5"/><circle id="ringP" cx="60" cy="60" r="54" fill="none" stroke="#C9A66B" stroke-width="3" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3" transform="rotate(-90 60 60)"/></svg>
@@ -461,7 +467,7 @@ h2{color:var(--deep);letter-spacing:2px}
     <h2 id="pickTitle">想著他，選一張</h2>
     <p class="breath" id="breath">牌攤開了，滑過去，停在最有感覺的那一張</p>
     <div class="scene" id="pScene">
-      <video id="pVid" muted playsinline loop preload="auto" poster="img/p_still.png" src="img/p_loop.mp4"></video>
+      <video id="pVid" muted playsinline loop preload="none"></video>
       <div class="arc" id="pick"></div>
     </div>
   </section>
@@ -490,7 +496,7 @@ h2{color:var(--deep);letter-spacing:2px}
     <p class="foot">大眾占卜給你參考，要怎麼做還是照你自己的感覺決定</p>
   </section>
 </div>
-<img class="flower tl" src="img/flower_t.png" alt="" onerror="this.remove()"><img class="flower br" src="img/flower_t.png" alt="" onerror="this.remove()">
+<img class="flower tl" src="img/flower_t.webp" alt="" onerror="this.remove()"><img class="flower br" src="img/flower_t.webp" alt="" onerror="this.remove()">
 <canvas id="burst"></canvas>
 <div id="loading"><div class="orb"><div class="moon" style="position:absolute;left:17px;top:17px;margin:0"></div><i></i><i></i><i></i></div><div id="loadTxt">正在幫你看這張牌⋯</div></div>
 <div id="saveBox"><img id="saveImg" alt="今天的牌"><p>長按圖片就能存到手機</p><button id="saveX">關閉</button></div>
@@ -572,7 +578,19 @@ function showAllQ(){
 }
 /* 點蠟燭＋呼吸 */
 let holdT=null,holdP=0,lit=false,breathTimers=[];
+/* 首頁先出來，蠟燭、抽牌、牌面的圖後面再載 */
+let warmed=false;
+function warm(){
+  if(warmed)return;warmed=true;
+  const c=$("cVid"),p=$("pVid");
+  c.poster="img/c_still.webp";c.preload="auto";c.src="img/c_light.mp4";
+  p.poster="img/p_still.webp";p.preload="auto";p.src="img/p_loop.mp4";
+  ["img/back.webp","img/c_loop.mp4"].forEach(u=>{fetch(u).catch(()=>{})});
+}
+if(document.readyState==="complete")setTimeout(warm,300);else addEventListener("load",()=>setTimeout(warm,300));
+$("hBtn").addEventListener("click",warm);
 function startCandle(){
+  warm();D.sits[st.s].cards.forEach(c=>{(new Image()).src=D.cards[c].img});
   lit=false;holdP=0;$("candle").classList.remove("lit");{const v=$("cVid");v.onended=null;v.loop=false;v.src="img/c_light.mp4";v.load()}$("ringP").style.strokeDashoffset=339.3;
   $("bGuide").classList.remove("on");$("bText").textContent="";$("bCount").textContent="";$("bCircle").classList.remove("big");
   $("cTitle").textContent="先點一根蠟燭";$("cLead").textContent="按住蠟燭，讓火慢慢亮起來";$("skipBreath").style.display="none";
