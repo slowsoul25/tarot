@@ -361,6 +361,41 @@ h2{color:var(--deep);letter-spacing:2px}
 .arc.shuffling .slot{transition-duration:.22s}
 .bcircle{transition-duration:2.3s}
 </style>
+<style id="talk">
+/* 1228 解析頁新版：像 Yunah 看完牌回你訊息 */
+#s5 .rimg{margin-top:22px}
+#s5 .one{text-align:center;margin:20px 0 4px}
+#s5 .one small{display:block;font-size:13px;letter-spacing:.2em;color:#9A7440}
+#s5 .one b{display:block;font-family:"Noto Serif TC",serif;font-size:25px;line-height:1.55;color:var(--deep);margin-top:4px}
+#s5 .keep{display:block;margin:10px auto 0;background:none;border:0;border-bottom:1px solid var(--ac2);font:inherit;font-size:14px;color:#7d5f33;cursor:pointer;padding:6px 2px 2px}
+.talk{margin-top:30px;display:grid;gap:12px}
+#s5 .sec.m,#s5 .sec.me{border:1px solid #EADFC6;background:#fff;border-radius:22px 22px 22px 6px;padding:14px 18px;margin:0 0 0 50px;box-shadow:0 4px 12px rgba(150,120,60,.06);position:relative;font-size:16px;line-height:1.85}
+#s5 .sec.me{margin:0 0 0 72px;justify-self:end;background:var(--deep);border-color:var(--deep);border-radius:22px 22px 6px 22px;color:#FEF7E8}
+#s5 .sec.me p{color:#FEF7E8;font-size:15px}
+#s5 .sec.m p{font-size:16px}
+#s5 .m.pic:before{content:"";position:absolute;left:-50px;bottom:0;width:38px;height:38px;border-radius:50%;background:url(img/avatar.jpg) center/cover;box-shadow:0 0 0 2px #E9D6AE}
+.who{font-size:13px;color:#9A7440;margin:0 0 -4px 52px}
+#s5 .note2{border:1px solid var(--ac2);border-radius:4px 4px 26px 4px;background:#FFFDF7;padding:26px 24px 20px;margin:30px 0 0;box-shadow:0 12px 28px rgba(120,95,50,.12);position:relative}
+#s5 .note2:before{content:"";position:absolute;top:-11px;left:50%;width:92px;height:22px;margin-left:-46px;background:rgba(217,188,134,.55);transform:rotate(-2deg)}
+#s5 .note2 .t{font-family:"Noto Serif TC",serif;font-weight:700;font-size:18px;color:var(--deep);margin-bottom:8px}
+#s5 .note2 p{font-family:"Noto Serif TC",serif;font-size:17px;line-height:2}
+#s5 .note2 .y{text-align:right;font-family:Georgia,serif;font-style:italic;font-size:20px;color:#9A7440;margin-top:10px}
+#s5 .do{border:0;background:none;padding:0;margin:32px 0 0}
+#s5 .do .t{font-family:"Noto Serif TC",serif;font-weight:700;font-size:18px;color:var(--deep);margin-bottom:10px}
+#s5 .ask{margin:36px -22px 0;padding:30px 22px 30px;background:#F3EAD6}
+#s5 .ask .sec.m{opacity:1;transform:none}
+#s5 .ask .btn{margin-top:22px;font-size:17px;letter-spacing:.06em}
+#s5 .ask .fine{text-align:center;font-size:13.5px;color:var(--sub);margin-top:10px;line-height:1.8}
+#s5 details{margin-top:14px;font-size:14px;color:var(--sub);text-align:center}
+#s5 details summary{cursor:pointer;color:#7d5f33;list-style:none;padding:6px}
+#s5 details summary::-webkit-details-marker{display:none}
+#s5 details p{background:#fff;border-radius:14px;padding:12px 16px;text-align:left;margin-top:6px;font-size:14px}
+#s5 .more{display:flex;justify-content:center;gap:22px;margin-top:26px;font-size:14.5px;flex-wrap:wrap}
+#s5 .more a{color:var(--deep);text-decoration:none;border-bottom:1px solid var(--ac2);padding:6px 0 2px}
+#saveBox{position:fixed;inset:0;z-index:20;background:rgba(43,58,48,.82);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+#saveBox.on{display:flex}#saveBox img{max-height:74vh;max-width:88%;border-radius:14px}
+#saveBox p{color:#FEF7E8;font-size:15px}#saveBox button{background:#FEF7E8;border:0;border-radius:99px;padding:10px 28px;font:inherit;font-size:15px;color:var(--deep)}
+</style>
 </head>
 <body>
 <canvas id="sparks"></canvas>
@@ -392,7 +427,7 @@ h2{color:var(--deep);letter-spacing:2px}
 
   <!-- 2 選狀況 -->
   <section class="screen" id="s2">
-    <h2>你現在是哪一種</h2>
+    <h2>哪一個比較像你現在</h2>
     <p class="lead" id="sitNote">選最接近你的就好</p>
     <div class="opts" id="sits"></div>
   </section>
@@ -433,36 +468,40 @@ h2{color:var(--deep);letter-spacing:2px}
   <!-- 5 結果 -->
   <section class="screen" id="s5">
     <img class="rimg" id="rImg" alt="">
-    <svg class="ribbon" viewBox="0 0 220 24"><path d="M5 14 C60 2,90 24,110 12 S170 2,215 12" fill="none" stroke="#C9A66B" stroke-width="1.4"/><circle cx="110" cy="12" r="3" fill="#C9A66B"/></svg>
-    <div class="sec r-mood"><h3>你現在的心情</h3><p id="rEmp"></p><p id="rQ"></p></div>
-    <div class="sec r-heart"><h3>你心裡最在意的</h3><div class="psyT" id="rPsyT"></div><p id="rPsy"></p></div>
-    <div class="sec r-letter"><h3>牌想對你說</h3><p id="rMsg"></p><div class="sign">慢靈魂</div></div>
-    <div class="sec r-todo"><h3>這幾天先試試</h3><ul class="checks" id="rActs"></ul></div>
-    <div class="cta">
-      <img class="ill wide" loading="lazy" src="img/il_cta.png" alt="" onerror="this.remove()" style="margin:-8px 0 14px">
-      <p class="next" id="rNext"></p>
-      <span class="lim">$299 體驗諮詢・限量名額</span>
-      <h3 id="ctaTitle">$299 體驗諮詢</h3>
-      <p id="rGap"></p>
-      <p id="rInvite"></p>
-      <div class="msgbox"><small>你的狀況，已經幫你整理好了</small><span id="msgText"></span></div>
-      <button class="btn line" id="copyBtn">複製我的狀況，到 LINE 預約</button>
-      <p class="note">複製後會打開官方 LINE，貼上送出就可以</p>
+    <div class="one"><small>你心裡最在意的</small><b id="rPsyT"></b></div>
+    <button class="keep" id="keepBtn">把這張牌存起來</button>
+    <div class="talk">
+      <div class="sec me"><p id="rMe"></p></div>
+      <div class="who">Yunah</div>
+      <div class="sec m"><p><span id="rEmp"></span>，<span id="rQ"></span></p></div>
+      <div class="sec m pic"><p id="rPsy"></p></div>
     </div>
-    <p class="today" id="todayNote">今天的牌已經抽好了<br>明天再來，看看它想跟你說什麼</p>
-    <div class="sec in" style="margin-top:26px"><h3 id="faqTitle">大家常問的問題</h3><div class="bubs" id="bubs"></div><p class="note" id="faqNote"></p></div>
-    <img class="ill wide" loading="lazy" src="img/il_result.png" alt="" onerror="this.remove()" style="margin-top:24px">
-    <p class="foot">牌是幫你把狀況看清楚的參考，接下來怎麼走，還是看你自己的選擇</p>
+    <div class="sec note2"><div class="t">我從這張牌看到的</div><p id="rMsg"></p><div class="y">Yunah</div></div>
+    <div class="sec do"><div class="t">這幾天可以先做這兩件</div><ul class="checks" id="rActs"></ul></div>
+    <div class="ask">
+      <div class="who" style="margin-bottom:8px">Yunah</div>
+      <div class="sec m pic in"><p id="rNext"></p></div>
+      <button class="btn line" id="copyBtn">把我的狀況傳給 Yunah</button>
+      <p class="fine">$299 體驗諮詢，文字回覆最快，也可以約時間電話聊<br>按了會打開 LINE，在對話框長按貼上再送出</p>
+      <details><summary>先看會傳出去的內容</summary><p id="msgText"></p></details>
+    </div>
+    <div class="more"><a href="https://slowsoul25.github.io/tarot/feedback/">看客人回饋</a><a href="https://slowsoul25.github.io/tarot/healing.html">癒心調頻</a><a href="https://slowsoul25.github.io/tarot/candle.html">魔法蠟燭</a></div>
+    <p class="today" id="todayNote">今天這張先陪你，明天可以再來抽一張</p>
+    <p class="foot">大眾占卜給你參考，要怎麼做還是照你自己的感覺決定</p>
   </section>
 </div>
 <img class="flower tl" src="img/flower_t.png" alt="" onerror="this.remove()"><img class="flower br" src="img/flower_t.png" alt="" onerror="this.remove()">
 <canvas id="burst"></canvas>
 <div id="loading"><div class="orb"><div class="moon" style="position:absolute;left:17px;top:17px;margin:0"></div><i></i><i></i><i></i></div><div id="loadTxt">正在幫你看這張牌⋯</div></div>
+<div id="saveBox"><img id="saveImg" alt="今天的牌"><p>長按圖片就能存到手機</p><button id="saveX">關閉</button></div>
 <div id="toast">已複製，正在打開 LINE</div>
 
 <script src="data.js"></script>
 <script src="msg.js"></script>
 <script src="data_add.js"></script>
+<script src="voice.js"></script>
+<script src="voice_love.js"></script>
+<script src="voice_work.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const st={d:null,s:null,a:[null,null,null],card:null};
@@ -593,13 +632,16 @@ $("pick").addEventListener("click",e=>{
   setTimeout(()=>burst(c),1250);
   setTimeout(()=>{
     const L=$("loading"),T=$("loadTxt"); L.classList.add("on");
-    setTimeout(()=>{T.style.opacity=0;setTimeout(()=>{T.textContent="正在對照你的回答⋯";T.style.opacity=1},400)},1500);
+    setTimeout(()=>{T.style.opacity=0;setTimeout(()=>{T.textContent="我看一下你剛剛選的⋯";T.style.opacity=1},400)},1500);
     setTimeout(()=>{fill();saveToday();show("s5");L.classList.remove("on");T.textContent="正在幫你看這張牌⋯"},3300);
   },1700);
 });
 
 function fill(){
   const S=D.sits[st.s],q=S.q,A=st.a,C=D.cards[st.card],R=S.read[st.card];
+  const MA=(window.MSG_A||{})[st.s];
+  const ans=MA?A.map((x,i)=>MA[i][x]).join("，"):q.map((qq,i)=>`${qq.t}：${qq.o[A[i]]}`).join("，");
+  $("rMe").textContent=ans;
   $("rEmp").textContent=S.emp;
   $("rQ").textContent=q[0].r[A[0]]+"，"+q[1].r[A[1]];
   $("rPsyT").textContent=q[2].r[A[2]].t;
@@ -608,16 +650,24 @@ function fill(){
   $("rActs").innerHTML=R.a.slice(0,2).map(t=>`<li><i></i><span>${t}</span></li>`).join("");
   $("rNext").textContent=R.a[2]||"";
   $("rActs").querySelectorAll("li").forEach(li=>li.onclick=()=>li.classList.toggle("ok"));
-  $("rGap").textContent=S.gap||D.gap;
-  $("rInvite").textContent=D.invite;
-  const MA=(window.MSG_A||{})[st.s];
-  const ans=MA?A.map((x,i)=>MA[i][x]).join("，"):D.ansJoin?D.ansJoin.replace("{a1}",q[0].o[A[0]]).replace("{a2}",q[1].o[A[1]]).replace("{a3}",q[2].o[A[2]]):q.map((qq,i)=>`${qq.t.replace(/？$/,"")}：${qq.o[A[i]]}`).join("、");
-  if(S.inviteTitle||D.inviteTitle) $("ctaTitle").textContent=S.inviteTitle||D.inviteTitle;
   st.msg=(S.msgTpl||D.msgTpl).replace("{sit}",S.name).replace("{ans}",ans).replace("{card}",C.name);
   $("msgText").textContent=st.msg;
-  const tag=st.d==="work"?"工作":"感情";
-  $("bubs").innerHTML=D.faq.filter(f=>f[1]===tag).slice(0,4).map(([t])=>`<div class="bub">${t}</div>`).join("");
 }
+/* 存成限動大小的圖 1080×1920 */
+async function saveCard(){
+  const c=document.createElement("canvas");c.width=1080;c.height=1920;const g=c.getContext("2d");
+  await document.fonts.load('700 66px "Noto Serif TC"',$("rPsyT").textContent).catch(()=>{});
+  const bg=g.createLinearGradient(0,0,0,1920);bg.addColorStop(0,"#FFF6E4");bg.addColorStop(1,"#F6E9D0");g.fillStyle=bg;g.fillRect(0,0,1080,1920);
+  const im=$("rImg");await im.decode().catch(()=>{});
+  g.save();g.shadowColor="rgba(120,95,50,.35)";g.shadowBlur=60;g.shadowOffsetY=24;g.fillStyle="#fff";g.beginPath();g.roundRect(190,250,700,1050,34);g.fill();g.restore();
+  g.save();g.beginPath();g.roundRect(204,264,672,1022,26);g.clip();g.drawImage(im,204,264,672,1022);g.restore();
+  g.textAlign="center";g.fillStyle="#9A7440";g.font='500 34px "Noto Sans TC"';g.fillText("我今天抽到的牌",540,1400);
+  g.fillStyle="#2B3A30";let fs=66;g.font=`700 ${fs}px "Noto Serif TC"`;while(g.measureText($("rPsyT").textContent).width>940){fs-=2;g.font=`700 ${fs}px "Noto Serif TC"`}
+  g.fillText($("rPsyT").textContent,540,1500);
+  g.fillStyle="#7d5f33";g.font='500 34px "Noto Sans TC"';g.fillText("慢靈魂　@slowsoul_tarot",540,1640);
+  $("saveImg").src=c.toDataURL("image/jpeg",.92);$("saveBox").classList.add("on");
+}
+$("keepBtn").onclick=saveCard;$("saveX").onclick=()=>$("saveBox").classList.remove("on");
 async function copyText(t){
   try{await navigator.clipboard.writeText(t);return true}catch(e){}
   const ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
@@ -626,7 +676,7 @@ async function copyText(t){
 $("copyBtn").onclick=async()=>{await copyText(st.msg);const T=$("toast");T.classList.add("on");setTimeout(()=>{T.classList.remove("on");location.href=D.line},900)};
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
 const setT=(id,v)=>{if(v)$(id).textContent=v};
-setT("dirNote",D.dirNote);setT("sitNote",D.sitNote);setT("sitName2",D.qNote);setT("copyBtn",D.inviteBtn);
+setT("dirNote",D.dirNote);setT("sitNote",D.sitNote);setT("sitName2",D.qNote);
 
 /* 一天只能抽一次 */
 const KEY="slowsoul_draw_v1";
@@ -639,8 +689,8 @@ if(T0){
   $("hBtn").textContent="看今天的牌";
   $("hNote").innerHTML="你今天已經抽過了，明天再來抽一張新的";
   $("hBtn").onclick=()=>{Object.assign(st,{d:T0.d,s:T0.s,a:T0.a,card:T0.card});$("rImg").src=D.cards[st.card].img;fill();show("s5")};
-}setT("faqTitle",D.faqTitle);setT("faqNote",D.faqNote);setT("toast",D.inviteDone);
-$("bubs").innerHTML=D.faq.map(([t,k])=>`<div class="bub">${t}<small>${k}</small></div>`).join("");
+}setT("toast",D.inviteDone);
+
 
 (()=>{const c=$("sparks"),x=c.getContext("2d");let w,h,ps=[];
  function rs(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio}
