@@ -409,7 +409,6 @@ h2{color:var(--deep);letter-spacing:2px}
   <section class="screen" id="s5">
     <img class="rimg" id="rImg" alt="">
     <svg class="ribbon" viewBox="0 0 220 24"><path d="M5 14 C60 2,90 24,110 12 S170 2,215 12" fill="none" stroke="#C9A66B" stroke-width="1.4"/><circle cx="110" cy="12" r="3" fill="#C9A66B"/></svg>
-    <div class="cname" id="rName"></div>
     <div class="sec r-mood"><div class="mine-l">你說的</div><div class="mine" id="rMine"></div><p id="rEmp"></p></div>
     <div class="sec r-letter"><h3>牌想對你說</h3><p id="rMsg"></p><div class="sign">慢靈魂</div></div>
     <div class="sec r-todo"><h3>這幾天先試試</h3><ul class="checks" id="rActs"></ul></div>
@@ -578,7 +577,6 @@ function fill(){
   const C=D.cards[st.card];
   const sk=st.s||D.dirs[st.d].sits.find(k=>D.sits[k].read[st.card]);   /* 沒點例句：先借有這張牌的狀況解析，之後換成通用解析 */
   const S=D.sits[sk],R=S.read[st.card];
-  $("rName").textContent=C.name;
   $("rMine").innerHTML=st.text.split("，").map((x,i,a)=>`<span class="cl">${x}${i<a.length-1?"，":""}</span>`).join("");
   $("rEmp").textContent=st.s?S.emp:"";
   $("rEmp").style.display=st.s?"":"none";
@@ -587,10 +585,10 @@ function fill(){
   $("rNext").textContent=R.a[2]||"";
   $("rActs").querySelectorAll("li").forEach(li=>li.onclick=()=>li.classList.toggle("ok"));
   $("rGap").textContent=S.gap||D.gap;
-  $("rInvite").textContent="$299 體驗諮詢，我會照你的狀況一起看，每個月名額有限，按下面的按鈕，你選的這句話和抽到的牌會自動複製好，到官方 LINE 貼上送出，就可以預約";
+  $("rInvite").textContent="$299 體驗諮詢，我會照你的狀況一起看，每個月名額有限，按下面的按鈕，你選的這句話會自動複製好，到官方 LINE 貼上送出，就可以預約";
   if(S.inviteTitle||D.inviteTitle) $("ctaTitle").textContent=S.inviteTitle||D.inviteTitle;
   const tail=st.d==="work"?"想請你幫我一起看看這件事接下來怎麼走":"想請你幫我一起看看他那邊";
-  st.msg=`老師你好，我剛抽完牌，我現在的狀況是「${st.text}」，抽到的是「${C.name}」，看完想預約 299 體驗諮詢，${tail}`;
+  st.msg=`老師你好，我剛抽完牌，我現在的狀況是「${st.text}」，看完想預約 299 體驗諮詢，${tail}`;
   $("msgText").textContent=st.msg;
   const tag=st.d==="work"?"工作":"感情";
   $("bubs").innerHTML=D.faq.filter(f=>f[1]===tag).slice(0,4).map(([t])=>`<div class="bub">${t}</div>`).join("");
