@@ -543,8 +543,8 @@ function holdStart(e){if(lit)return;e.preventDefault();clearInterval(holdT);hold
 function holdEnd(){if(lit)return;clearInterval(holdT);const dec=setInterval(()=>{if(lit||holdT===null){clearInterval(dec);return}holdP=Math.max(0,holdP-1/10);$("ringP").style.strokeDashoffset=339.3*(1-holdP);if(holdP<=0)clearInterval(dec)},60)}
 function lightUp(){
   lit=true;$("candle").classList.add("lit");{const v=$("cVid");v.onended=()=>{v.onended=null;v.src="img/c_loop.mp4";v.loop=true;v.play().catch(()=>{})};v.play().catch(()=>{})}
-  $("cTitle").textContent="火點亮了";$("cLead").textContent=st.d==="work"?"跟著光圈，深呼吸一次，想著這件事":"跟著光圈，深呼吸一次，想著他";
-  setTimeout(breathe,1800);
+  $("cTitle").textContent="火點亮了";$("cLead").textContent="";
+  breathTimers.push(setTimeout(toPick,2400));   /* 1228 拿掉吸氣吐氣，火亮了就去抽牌 */
 }
 function breathe(){
   const g=$("bGuide"),c=$("bCircle"),t=$("bText"),n=$("bCount");g.classList.add("on");$("skipBreath").style.display="block";
