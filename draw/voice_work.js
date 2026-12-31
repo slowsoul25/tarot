@@ -137,7 +137,7 @@ for(const k in window.VOICE){
   for(const c in V.read)S.read[c]=V.read[c];
 }
 /* 客人傳到 LINE 的那一段 */
-const head="嗨 Yunah，我剛剛在你的網站抽了牌，我的狀況是「{sit}」，{ans}，想預約 299 體驗諮詢，";
+const head="嗨 Yunah，我剛剛在你的網站抽了牌，我的狀況是「{sit}」，{ans}，想預約 299 一對一諮詢，";
 for(const k in D.sits)D.sits[k].msgTpl=head+(k.startsWith("work")?"想請你幫我看看接下來怎麼走比較好":k==="love5"?"想請你幫我看看我接下來的感情":"想請你幫我看看他現在是怎麼想的");
 D.msgTpl=D.sits.love1.msgTpl;
 D.inviteDone="幫你複製好了，等一下到 LINE 貼上就可以";
